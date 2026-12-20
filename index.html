@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumeDrive — Sua pasta do Drive, com cara de estúdio.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-paper-light: #F5F2EC;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-dark: #121212;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+      --ld-accent-photo: #E59E0D;
+      --ld-accent-video: #D45B26;
+      --ld-accent-story: #0E7F91;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. HEADER FIXO MINIMALISTA -->
+    <header class="sticky top-0 z-40 bg-bg border-b border-border-subtle">
+      <div class="max-w-6xl mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <a href="#" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" aria-label="LumeDrive início">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+          <span class="font-brand text-label-lg tracking-wider text-ink">
+            <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-2xl">
+          <a href="#como-funciona" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Como funciona</a>
+          <a href="#perfis" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Perfis</a>
+          <a href="#planos" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Planos</a>
+          <a href="#demo" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Demo</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <!-- COMPONENT: button-primary -->
+          <a href="/demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Testar modo demo</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION + MOCKUP LIMPO DE GALERIA REAL -->
+      <section id="demo" class="pt-4xl pb-section border-b border-border-subtle">
+        <div class="max-w-6xl mx-auto px-xl flex flex-col gap-3xl">
+          <div class="max-w-3xl flex flex-col gap-xl">
+            <div class="inline-flex items-center gap-sm">
+              <span class="font-mono text-mono-sm text-accent-photo uppercase tracking-wider">Espelho direto do Google Drive</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-ink text-balance">
+              Sua pasta do Drive, <span class="font-editorial text-editorial-lg italic font-normal text-paper-light">com cara de estúdio.</span>
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary max-w-prose text-pretty">
+              Transforme pastas organizadas no Google Drive em galerias de entrega limpas para seus clientes. Zero upload duplicado, zero cobrança dupla por armazenamento.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#perfis" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver galeria demo</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#planos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-sm bg-surface text-ink border border-border-subtle transition-colors duration-state-change ease-state-change hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Começar agora</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- MOCKUP LIMPO DE GALERIA REAL EM TELA ESCURA -->
+          <div class="bg-surface border border-border-subtle rounded-lg overflow-hidden">
+            <!-- Barra superior da galeria espelhada -->
+            <div class="px-xl py-lg border-b border-border-subtle flex flex-wrap items-center justify-between gap-lg bg-elevated">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="font-mono text-mono-sm text-ink-muted">DRIVE://CLIENTES/SERRA-MANTIQUEIRA</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-ink">
+                  Clara &amp; Rafael <span class="font-editorial text-editorial-md italic font-normal text-ink-secondary">— Serra da Mantiqueira</span>
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-md">
+                <div class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-surface border border-border-subtle shrink-0">
+                  <span class="material-symbols-outlined text-title-lg text-accent-photo" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                  <span id="hero-fav-count" class="font-mono text-mono-md text-ink tabular-nums">2 favoritas</span>
+                </div>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-accent-photo text-on-accent-photo shrink-0 transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Baixar tudo (.zip)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Abas de momentos + Grid de fotos -->
+            <div class="p-xl flex flex-col gap-xl">
+              <div role="tablist" aria-label="Momentos da galeria" class="flex flex-wrap items-center gap-sm border-b border-border-subtle pb-md">
+                <button role="tab" type="button" data-hero-tab="cerimonia" aria-selected="true" class="px-lg py-sm rounded-sm bg-elevated text-ink border border-border-subtle transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-md">Cerimônia</span>
+                  <span class="font-mono text-mono-sm text-ink-muted ml-xs tabular-nums">48</span>
+                </button>
+                <button role="tab" type="button" data-hero-tab="retratos" aria-selected="false" class="px-lg py-sm rounded-sm bg-transparent text-ink-muted hover:text-ink transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-md">Retratos</span>
+                  <span class="font-mono text-mono-sm text-ink-muted ml-xs tabular-nums">36</span>
+                </button>
+                <button role="tab" type="button" data-hero-tab="detalhes" aria-selected="false" class="px-lg py-sm rounded-sm bg-transparent text-ink-muted hover:text-ink transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-md">Detalhes</span>
+                  <span class="font-mono text-mono-sm text-ink-muted ml-xs tabular-nums">24</span>
+                </button>
+              </div>
+
+              <!-- Grid de 4 fotos em 3:2 -->
+              <div id="hero-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+                <article class="group bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+                  <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                    <img src="lumedrive_landing_galeria_desktop/images/image_1.png" alt="Casal caminhando entre pinheiros na neblina ao entardecer" class="w-full h-full object-cover">
+                    <button type="button" data-fav-btn aria-pressed="true" aria-label="Desfavoritar IMG_4012.JPG" class="absolute top-sm right-sm w-9 h-9 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-accent-photo transition-colors duration-state-change ease-state-change hover:bg-elevated">
+                      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="px-md py-sm flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-ink-muted tabular-nums">IMG_4012.JPG</span>
+                    <button type="button" aria-label="Baixar IMG_4012.JPG" class="text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    </button>
+                  </div>
+                </article>
+
+                <article class="group bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+                  <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                    <img src="lumedrive_landing_galeria_desktop/images/image_2.png" alt="Cadeiras de linho da cerimônia sob luz natural arquitetônica" class="w-full h-full object-cover">
+                    <button type="button" data-fav-btn aria-pressed="false" aria-label="Favoritar IMG_4018.JPG" class="absolute top-sm right-sm w-9 h-9 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-ink-secondary transition-colors duration-state-change ease-state-change hover:text-ink hover:bg-elevated">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="px-md py-sm flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-ink-muted tabular-nums">IMG_4018.JPG</span>
+                    <button type="button" aria-label="Baixar IMG_4018.JPG" class="text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    </button>
+                  </div>
+                </article>
+
+                <article class="group bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+                  <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                    <img src="lumedrive_landing_galeria_desktop/images/image_3.png" alt="Retrato editorial com luz lateral suave em estúdio" class="w-full h-full object-cover">
+                    <button type="button" data-fav-btn aria-pressed="true" aria-label="Desfavoritar IMG_4025.JPG" class="absolute top-sm right-sm w-9 h-9 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-accent-photo transition-colors duration-state-change ease-state-change hover:bg-elevated">
+                      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="px-md py-sm flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-ink-muted tabular-nums">IMG_4025.JPG</span>
+                    <button type="button" aria-label="Baixar IMG_4025.JPG" class="text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    </button>
+                  </div>
+                </article>
+
+                <article class="group bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+                  <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                    <img src="lumedrive_landing_galeria_desktop/images/image_4.png" alt="Mãos segurando câmera analógica médio formato sobre mesa escura" class="w-full h-full object-cover">
+                    <button type="button" data-fav-btn aria-pressed="false" aria-label="Favoritar IMG_4031.JPG" class="absolute top-sm right-sm w-9 h-9 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-ink-secondary transition-colors duration-state-change ease-state-change hover:text-ink hover:bg-elevated">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                  <div class="px-md py-sm flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-ink-muted tabular-nums">IMG_4031.JPG</span>
+                    <button type="button" aria-label="Baixar IMG_4031.JPG" class="text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SELETOR INTERATIVO DE PERFIS (3 ABAS) -->
+      <section id="perfis" class="py-section border-b border-border-subtle">
+        <div class="max-w-6xl mx-auto px-xl flex flex-col gap-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-xl">
+            <div class="max-w-xl flex flex-col gap-md">
+              <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Fluxos por perfil</span>
+              <h2 class="font-headline text-headline-lg text-ink text-balance">
+                Cada entrega pede um palco próprio.
+              </h2>
+              <p class="font-body text-body-md text-ink-secondary text-pretty">
+                Alterne entre os perfis para ver como a mesma pasta do Google Drive se adapta ao formato do seu trabalho.
+              </p>
+            </div>
+
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" aria-label="Perfis de criador" class="inline-flex flex-wrap items-center gap-xs bg-surface p-xs rounded-md border border-border-subtle">
+              <button role="tab" type="button" id="profile-tab-photo" data-profile-tab="photo" aria-selected="true" aria-controls="profile-panel-photo" tabindex="0" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-accent-photo text-on-accent-photo transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Fotógrafo</span>
+              </button>
+
+              <button role="tab" type="button" id="profile-tab-video" data-profile-tab="video" aria-selected="false" aria-controls="profile-panel-video" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-transparent text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Videomaker</span>
+              </button>
+
+              <button role="tab" type="button" id="profile-tab-story" data-profile-tab="story" aria-selected="false" aria-controls="profile-panel-story" tabindex="-1" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-transparent text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Storyteller</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel 1: Fotógrafo (#E59E0D) -->
+          <div role="tabpanel" id="profile-panel-photo" aria-labelledby="profile-tab-photo" class="bg-surface border border-border-subtle rounded-lg p-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-lg">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-photo" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-accent-photo uppercase">Perfil Fotógrafo</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-ink">
+                Grade por pastas e seleção rápida de favoritas.
+              </h3>
+              <p class="font-body text-body-md text-ink-secondary text-pretty">
+                Subpastas do Drive viram abas de momentos automaticamente. O cliente marca as favoritas com um toque e baixa fotos soltas ou o lote inteiro em .zip.
+              </p>
+              <ul class="flex flex-col gap-sm pt-sm border-t border-border-subtle">
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-photo" aria-hidden="true">folder_open</span>
+                  <span>Espelhamento automático de subpastas</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-photo" aria-hidden="true">favorite</span>
+                  <span>Lista de favoritas exportável para o Lightroom</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-photo" aria-hidden="true">folder_zip</span>
+                  <span>Download unitário ou pacote .zip sem expiração</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7 bg-bg border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border-subtle pb-sm">
+                <span class="font-mono text-mono-sm text-ink-muted">ENSAIO_URBANO_SP</span>
+                <span class="font-mono text-mono-sm text-accent-photo tabular-nums">128 FOTOS · 3 PASTAS</span>
+              </div>
+              <div class="grid grid-cols-3 gap-md">
+                <div class="aspect-[3/2] rounded-md overflow-hidden bg-elevated">
+                  <img src="lumedrive_landing_galeria_desktop/images/image_1.png" alt="Prévia fotografia 1" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[3/2] rounded-md overflow-hidden bg-elevated">
+                  <img src="lumedrive_landing_galeria_desktop/images/image_3.png" alt="Prévia fotografia 2" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[3/2] rounded-md overflow-hidden bg-elevated">
+                  <img src="lumedrive_landing_galeria_desktop/images/image_4.png" alt="Prévia fotografia 3" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel 2: Videomaker (#D45B26) -->
+          <div role="tabpanel" id="profile-panel-video" aria-labelledby="profile-tab-video" hidden class="bg-surface border border-border-subtle rounded-lg p-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-lg">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-video" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-accent-video uppercase">Perfil Videomaker</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-ink">
+                Player cinema em tela escura, sem o link cinza do Drive.
+              </h3>
+              <p class="font-body text-body-md text-ink-secondary text-pretty">
+                Chega de mandar o cliente assistir a um filme 4K dentro da interface cinza do Google Drive. Entregue um player limpo, com capítulos e download direto do arquivo master.
+              </p>
+              <ul class="flex flex-col gap-sm pt-sm border-t border-border-subtle">
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-video" aria-hidden="true">smart_display</span>
+                  <span>Reprodução limpa em palco escuro neutro</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-video" aria-hidden="true">high_quality</span>
+                  <span>Download do arquivo original sem recompressão</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-video" aria-hidden="true">subtitles</span>
+                  <span>Versões organizadas (Teaser, Filme, Bruto)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7 bg-bg border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border-subtle pb-sm">
+                <span class="font-mono text-mono-sm text-ink-muted">FILME_PRINCIPAL_4K.MP4</span>
+                <span class="font-mono text-mono-sm text-accent-video tabular-nums">04:18 · 24FPS</span>
+              </div>
+              <div class="relative aspect-video rounded-md overflow-hidden bg-elevated">
+                <img src="lumedrive_landing_galeria_desktop/images/image_5.png" alt="Frame de cinema em estrada costeira ao entardecer" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <button type="button" aria-label="Reproduzir filme" class="w-14 h-14 rounded-full bg-accent-video text-on-accent-video flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel 3: Storyteller / Social Media (#0E7F91) -->
+          <div role="tabpanel" id="profile-panel-story" aria-labelledby="profile-tab-story" hidden class="bg-surface border border-border-subtle rounded-lg p-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-lg">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-story" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-ink-secondary uppercase">Perfil Storyteller / Social Media</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-ink">
+                Visualização vertical 9:16 feita para o celular do cliente.
+              </h3>
+              <p class="font-body text-body-md text-ink-secondary text-pretty">
+                Reels, Stories e cortes verticais aparecem na proporção real 9:16. Seu cliente revisa com fluidez no mobile e salva direto no rolo da câmera para postar.
+              </p>
+              <ul class="flex flex-col gap-sm pt-sm border-t border-border-subtle">
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-story" aria-hidden="true">crop_portrait</span>
+                  <span>Grade nativa em 9:16 sem cortes laterais</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-story" aria-hidden="true">bolt</span>
+                  <span>Salvamento rápido direto no smartphone</span>
+                </li>
+                <li class="flex items-center gap-sm font-body text-body-md text-ink-secondary">
+                  <span class="material-symbols-outlined text-title-lg text-accent-story" aria-hidden="true">event_note</span>
+                  <span>Pastas por campanha ou dia de cobertura</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7 bg-bg border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-border-subtle pb-sm">
+                <span class="font-mono text-mono-sm text-ink-muted">COBERTURA_REALTIME_9X16</span>
+                <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">12 STORIES · 9:16</span>
+              </div>
+              <div class="grid grid-cols-2 gap-lg max-w-md mx-auto w-full">
+                <div class="aspect-[9/16] rounded-md overflow-hidden bg-elevated border border-border-subtle">
+                  <img src="lumedrive_landing_galeria_desktop/images/image_6.png" alt="Story vertical bastidores em estúdio" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[9/16] rounded-md overflow-hidden bg-elevated border border-border-subtle">
+                  <img src="lumedrive_landing_galeria_desktop/images/image_7.png" alt="Story vertical flatlay minimalista" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 3 PILARES DE PRODUTO -->
+      <section id="como-funciona" class="py-section border-b border-border-subtle">
+        <div class="max-w-6xl mx-auto px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Por que LumeDrive</span>
+            <h2 class="font-headline text-headline-lg text-ink text-balance">
+              Feito para entregar trabalho pronto. Só isso.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border border-border-subtle rounded-lg p-xl flex flex-col gap-lg h-full">
+              <header class="flex flex-col gap-xs">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>01 / SEM COBRANÇA DUPLA</p>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Espelho direto do Google Drive</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Zero upload duplicado e sem cobrança em dólar por GB. Você já paga pelo seu Google Drive; o LumeDrive só veste a pasta.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border border-border-subtle rounded-lg p-xl flex flex-col gap-lg h-full">
+              <header class="flex flex-col gap-xs">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-video shrink-0" aria-hidden="true"></span>02 / CONTINUIDADE</p>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Permanência garantida</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Galerias já entregues continuam acessíveis aos clientes mesmo se a assinatura expirar. Seu histórico de entregas não vira refém.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border border-border-subtle rounded-lg p-xl flex flex-col gap-lg h-full">
+              <header class="flex flex-col gap-xs">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-story shrink-0" aria-hidden="true"></span>03 / SEM RUÍDO</p>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Foco cirúrgico em entrega</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Sem menus gigantes de ERP, CRM, contratos ou loja de fotos. Você conecta a pasta, escolhe o perfil e envia o link.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ESCADA DE PLANOS (3 CARDS LADO A LADO) -->
+      <section id="planos" class="py-section border-b border-border-subtle">
+        <div class="max-w-6xl mx-auto px-xl flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-md">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Planos em Reais</span>
+            <h2 class="font-headline text-headline-lg text-ink text-balance">
+              Preço fixo pelo estúdio, não pelo peso dos seus arquivos.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <!-- Plano 1: Essencial -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface border border-border-subtle rounded-lg p-xl flex flex-col justify-between gap-2xl h-full">
+              <div class="flex flex-col gap-lg">
+                <header class="flex flex-col gap-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Essencial</h3>
+                  <p data-design-text-token="mono-md" class="font-mono text-headline-md text-ink tabular-nums">
+                    R$ 24,90<span class="text-mono-md text-ink-muted">/mês</span>
+                  </p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Espelho base do Drive, favoritas (♥), download fácil e continuidade garantida para suas entregas.
+                </p>
+              </div>
+              <footer>
+                <button type="button" class="w-full inline-flex items-center justify-center px-lg py-md rounded-sm bg-elevated text-ink border border-border-subtle transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Assinar Essencial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plano 2: Estúdio (Destaque) -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-elevated text-on-elevated border border-accent-photo rounded-lg p-xl flex flex-col justify-between gap-2xl h-full">
+              <div class="flex flex-col gap-lg">
+                <header class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Estúdio</h3>
+                    <span class="px-sm py-xs rounded-sm bg-accent-photo text-on-accent-photo font-mono text-mono-sm">Destaque</span>
+                  </div>
+                  <p data-design-text-token="mono-md" class="font-mono text-headline-md text-ink tabular-nums">
+                    R$ 49,90<span class="text-mono-md text-ink-muted">/mês</span>
+                  </p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Identidade da marca do criador, domínio próprio e fluxos dedicados por perfil de entrega.
+                </p>
+              </div>
+              <footer>
+                <button type="button" class="w-full inline-flex items-center justify-center px-lg py-md rounded-sm bg-accent-photo text-on-accent-photo transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Escolher Estúdio</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plano 3: Audiovisual 360° -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface border border-border-subtle rounded-lg p-xl flex flex-col justify-between gap-2xl h-full">
+              <div class="flex flex-col gap-lg">
+                <header class="flex flex-col gap-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Audiovisual 360°</h3>
+                  <p data-design-text-token="mono-md" class="font-mono text-headline-md text-ink tabular-nums">
+                    R$ 99,90<span class="text-mono-md text-ink-muted">/mês</span>
+                  </p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+                  Maior volume de galerias ativas e combinação multi-perfil (Foto + Vídeo + Story) na mesma entrega.
+                </p>
+              </div>
+              <footer>
+                <button type="button" class="w-full inline-flex items-center justify-center px-lg py-md rounded-sm bg-elevated text-ink border border-border-subtle transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Assinar 360°</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. FOOTER LIMPO -->
+    <footer class="bg-bg py-3xl">
+      <div class="max-w-6xl mx-auto px-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-xl">
+        <div class="flex flex-col gap-sm">
+          <a href="#" class="inline-flex items-center gap-sm" aria-label="LumeDrive">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+            <span class="font-brand text-label-lg tracking-wider text-ink">
+              <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+            </span>
+          </a>
+          <p class="font-body text-body-md text-ink-muted">
+            Entregar o que você criou merece tanto cuidado quanto criar.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-xl">
+          <a href="#como-funciona" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Como funciona</a>
+          <a href="#perfis" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Perfis</a>
+          <a href="#planos" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Planos</a>
+          <a href="/demo" class="font-label text-label-md text-ink-secondary hover:text-ink transition-colors duration-state-change ease-state-change">Modo demo</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Hero favorite toggle & counter
+      const favButtons = document.querySelectorAll('[data-fav-btn]');
+      const favCountEl = document.getElementById('hero-fav-count');
+
+      function updateFavCount() {
+        const count = document.querySelectorAll('[data-fav-btn][aria-pressed="true"]').length;
+        if (favCountEl) {
+          favCountEl.textContent = count === 1 ? '1 favorita' : count + ' favoritas';
+        }
+      }
+
+      favButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isFav = btn.getAttribute('aria-pressed') === 'true';
+          const next = !isFav;
+          btn.setAttribute('aria-pressed', String(next));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (next) {
+            btn.classList.remove('text-ink-secondary');
+            btn.classList.add('text-accent-photo');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            btn.classList.remove('text-accent-photo');
+            btn.classList.add('text-ink-secondary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+          updateFavCount();
+        });
+      });
+
+      // Hero moment tabs
+      const heroTabs = document.querySelectorAll('[data-hero-tab]');
+      heroTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          heroTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-elevated', 'text-ink', 'border', 'border-border-subtle');
+            t.classList.add('bg-transparent', 'text-ink-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-transparent', 'text-ink-muted');
+          tab.classList.add('bg-elevated', 'text-ink', 'border', 'border-border-subtle');
+        });
+      });
+
+      // Profile switcher tabs (Fotógrafo / Videomaker / Storyteller)
+      const profileConfig = {
+        photo: { panelId: 'profile-panel-photo', activeClasses: ['bg-accent-photo', 'text-on-accent-photo'] },
+        video: { panelId: 'profile-panel-video', activeClasses: ['bg-accent-video', 'text-on-accent-video'] },
+        story: { panelId: 'profile-panel-story', activeClasses: ['bg-accent-story', 'text-on-accent-story'] }
+      };
+
+      const profileTabs = document.querySelectorAll('[data-profile-tab]');
+      profileTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-profile-tab');
+          profileTabs.forEach(function (t) {
+            const k = t.getAttribute('data-profile-tab');
+            const cfg = profileConfig[k];
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            cfg.activeClasses.forEach(function (cls) { t.classList.remove(cls); });
+            t.classList.add('bg-transparent', 'text-ink-secondary');
+            const panel = document.getElementById(cfg.panelId);
+            if (panel) panel.setAttribute('hidden', '');
+          });
+
+          const activeCfg = profileConfig[key];
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('bg-transparent', 'text-ink-secondary');
+          activeCfg.activeClasses.forEach(function (cls) { tab.classList.add(cls); });
+          const activePanel = document.getElementById(activeCfg.panelId);
+          if (activePanel) activePanel.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

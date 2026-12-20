@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Criador — LumeDrive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+      --ld-drive-ok: #22C55E;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .ld-drive-dot { background-color: #22C55E; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SIDEBAR FIXA ESQUERDA (240px) -->
+    <aside class="w-full lg:w-60 shrink-0 bg-surface border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between min-h-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <!-- Topo: Logo • LUMEDRIVE -->
+        <div class="h-16 px-xl border-b border-border-subtle flex items-center">
+          <a href="#" class="inline-flex items-center gap-sm" aria-label="LumeDrive">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+            <span class="font-brand text-label-lg tracking-wider text-ink">
+              <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Navegação enxuta (apenas 4 itens) -->
+        <nav aria-label="Menu do criador" class="p-md flex flex-row lg:flex-col gap-xs overflow-x-auto">
+          <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-elevated text-ink border border-border-subtle shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">photo_library</span>
+            <span class="font-label text-label-md">Galerias</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
+            <span class="font-label text-label-md">Identidade do Estúdio</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-md">Conexão Google Drive</span>
+          </a>
+
+          <a href="#" class="flex flex-col gap-xs px-md py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+              <span class="font-label text-label-md">Plano &amp; Assinatura</span>
+            </div>
+            <span class="font-mono text-mono-sm text-ink-muted pl-2xl tabular-nums hidden lg:inline">Estúdio · R$ 49,90/mês</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé da sidebar -->
+      <div class="p-lg border-t border-border-subtle hidden lg:flex flex-col gap-md">
+        <div class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-bg border border-border-subtle self-start">
+          <span class="w-2 h-2 rounded-full ld-drive-dot shrink-0" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-ink-secondary">Drive Conectado</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded-full bg-elevated border border-border-subtle flex items-center justify-center shrink-0">
+            <span class="font-mono text-mono-sm text-ink">LP</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-ink">Lucas Paschoal</span>
+            <span class="font-mono text-mono-sm text-ink-muted tabular-nums">1,4 TB livres</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. TOPBAR DA ÁREA PRINCIPAL -->
+      <header class="px-xl lg:px-2xl py-lg border-b border-border-subtle bg-bg flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-md text-ink">Suas Galerias</h1>
+          <p class="font-mono text-mono-sm text-ink-muted tabular-nums">14 ativas · 3 aguardando seleção</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="relative">
+            <label for="search-galleries" class="sr-only">Buscar galerias</label>
+            <span class="material-symbols-outlined text-title-lg text-ink-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-galleries" type="search" placeholder="Buscar cliente ou pasta..." class="w-64 pl-3xl pr-md py-sm rounded-sm bg-surface border border-border-subtle text-ink placeholder:text-ink-muted font-body text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../lumedrive-creator-new-gallery-desktop/CreatorNewGalleryDrawerDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark">
+            <span data-design-text-token="label-md" class="font-label text-label-md">+ Nova Galeria</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl lg:p-2xl flex flex-col gap-2xl">
+
+        <!-- 3. FAIXA DE RESUMO RÁPIDO (3 CARDS COMPACTOS) -->
+        <section aria-label="Resumo da conta" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">Galerias Entregues</span>
+            <p class="font-mono text-headline-lg text-ink tabular-nums">14</p>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-sm text-ink-muted">Seleções de Favoritas (♥)</span>
+              <span class="px-sm py-xs rounded-sm bg-elevated border border-primary text-primary font-mono text-mono-sm tabular-nums">3 novas</span>
+            </div>
+            <p class="font-mono text-headline-lg text-ink tabular-nums">128</p>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">Status de Continuidade</span>
+            <div class="flex flex-col gap-xs">
+              <p class="font-mono text-title-lg text-ink tabular-nums">100% protegidas</p>
+              <p class="font-body text-label-sm text-ink-muted">Suas entregas seguem online mesmo se o plano pausar.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. FILTROS POR MODALIDADE (PILLS SÓLIDAS) -->
+        <section aria-label="Filtros por modalidade" class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Filtrar por modalidade">
+            <button role="tab" type="button" data-mod-filter="all" aria-selected="true" class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-elevated text-ink border border-border-subtle font-label text-label-md">
+              Todas
+            </button>
+            <button role="tab" type="button" data-mod-filter="photo" aria-selected="false" class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-surface text-ink-secondary border border-border-subtle hover:bg-elevated font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>
+              <span>Fotografia</span>
+            </button>
+            <button role="tab" type="button" data-mod-filter="video" aria-selected="false" class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-surface text-ink-secondary border border-border-subtle hover:bg-elevated font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-accent-video" aria-hidden="true"></span>
+              <span>Vídeo</span>
+            </button>
+            <button role="tab" type="button" data-mod-filter="story" aria-selected="false" class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-surface text-ink-secondary border border-border-subtle hover:bg-elevated font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>
+              <span>Story 9:16</span>
+            </button>
+          </div>
+
+          <span id="visible-gallery-count" class="font-mono text-mono-sm text-ink-muted tabular-nums">Mostrando 6 galerias</span>
+        </section>
+
+        <!-- 5. GRID DE GALERIAS (3 COLUNAS) -->
+        <section aria-label="Lista de galerias" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-xl items-stretch">
+
+          <!-- Card 1: Fotografia -->
+          <article data-gallery-card="photo" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_1.png" alt="Casamento Camila e Rafael" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-photo text-on-accent-photo font-mono text-mono-sm">Fotografia</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Casamento Camila &amp; Rafael</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">18·09·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">684 fotos · 5 pastas · ♥ 42 favoritas</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-photo" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Vídeo -->
+          <article data-gallery-card="video" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_2.png" alt="Filme Institucional Casa Bruta" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-video text-on-accent-video font-mono text-mono-sm">Vídeo</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Filme Casa Bruta 4K</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">12·09·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">4 vídeos · 2 pastas · ♥ 3 aprovados</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-video" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Story 9:16 -->
+          <article data-gallery-card="story" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_3.png" alt="Cobertura Real-time SPFW" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-story text-on-accent-story font-mono text-mono-sm">Story 9:16</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Bastidores Estúdio Nômade</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">04·09·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">38 stories · 3 pastas · ♥ 19 favoritas</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-story" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Fotografia -->
+          <article data-gallery-card="photo" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_4.png" alt="Editorial Serra da Mantiqueira" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-photo text-on-accent-photo font-mono text-mono-sm">Fotografia</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Serra da Mantiqueira</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">29·08·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">210 fotos · 3 pastas · ♥ 28 favoritas</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-photo" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 5: Fotografia -->
+          <article data-gallery-card="photo" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_5.png" alt="Recepção Júlia e Pedro" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-photo text-on-accent-photo font-mono text-mono-sm">Fotografia</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Jantar Júlia &amp; Pedro</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">14·08·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">412 fotos · 4 pastas · ♥ 36 favoritas</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-photo" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 6: Story 9:16 -->
+          <article data-gallery-card="story" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-elevated overflow-hidden border-b border-border-subtle">
+                <img src="images/image_6.png" alt="Campanha Café da Manhã" class="w-full h-full object-cover">
+                <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-accent-story text-on-accent-story font-mono text-mono-sm">Story 9:16</span>
+              </div>
+              <div class="p-lg flex flex-col gap-sm">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h2 class="font-title text-title-lg text-ink">Campanha Café &amp; Filme</h2>
+                  <span class="font-mono text-mono-sm text-ink-muted tabular-nums shrink-0">02·08·2027</span>
+                </div>
+                <p class="font-mono text-mono-sm text-ink-secondary tabular-nums">24 stories · 2 pastas · ♥ 14 favoritas</p>
+              </div>
+            </div>
+            <footer class="px-lg py-md border-t border-border-subtle bg-bg grid grid-cols-3 gap-xs">
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                <span>Copiar link</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg text-accent-story" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span>Ver favoritas</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center gap-xs py-xs rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span>Sincronizar Drive</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('[data-mod-filter]');
+      const cards = document.querySelectorAll('[data-gallery-card]');
+      const countEl = document.getElementById('visible-gallery-count');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mod = btn.getAttribute('data-mod-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-elevated', 'text-ink');
+            b.classList.add('bg-surface', 'text-ink-secondary');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('bg-surface', 'text-ink-secondary');
+          btn.classList.add('bg-elevated', 'text-ink');
+
+          let visible = 0;
+          cards.forEach(function (card) {
+            if (mod === 'all' || card.getAttribute('data-gallery-card') === mod) {
+              card.removeAttribute('hidden');
+              visible++;
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+          if (countEl) {
+            countEl.textContent = visible === 1 ? 'Mostrando 1 galeria' : 'Mostrando ' + visible + ' galerias';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

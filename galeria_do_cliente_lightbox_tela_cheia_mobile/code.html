@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualização em Tela Cheia — LumeDrive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+      --ld-accent: #E59E0D;
+    }
+    .tap-target { min-width: 44px; min-height: 44px; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col justify-between bg-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- TOPO MINIMALISTA -->
+    <header class="px-md py-sm border-b border-border-subtle flex items-center justify-between gap-md">
+      <a href="../lumedrive-client-gallery-mobile/ClientGalleryMobile.html" aria-label="Voltar para a galeria" class="tap-target inline-flex items-center justify-center rounded-sm text-ink hover:bg-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center">
+        <span id="lb-counter" class="font-mono text-mono-sm text-ink tabular-nums">14 / 684</span>
+        <span id="lb-moment" class="font-label text-label-sm text-ink-muted">Cerimônia · IMG_0428.JPG</span>
+      </div>
+
+      <div class="tap-target" aria-hidden="true"></div>
+    </header>
+
+    <!-- FOTO CENTRALIZADA COM CONTROLES DE SWIPE -->
+    <main class="flex-1 flex flex-col items-center justify-center px-sm py-lg relative">
+      <div class="w-full flex items-center justify-center relative">
+        <img id="lb-image" src="images/image_1.png" alt="Camila e Rafael durante a cerimônia" class="w-full max-h-[601px] object-contain rounded-sm" data-stitch-vh="max-h-[601px]===max-h-[68vh]">
+      </div>
+
+      <!-- Navegação discreta de swipe (anterior / próxima) -->
+      <div class="w-full px-sm pt-md flex items-center justify-between">
+        <button id="lb-prev" type="button" aria-label="Foto anterior" class="tap-target inline-flex items-center justify-center px-md rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <span class="font-mono text-mono-sm text-ink-muted">Deslize para navegar</span>
+
+        <button id="lb-next" type="button" aria-label="Próxima foto" class="tap-target inline-flex items-center justify-center px-md rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- BASE MINIMALISTA COM APENAS 3 AÇÕES -->
+    <footer class="px-lg py-md bg-surface border-t border-border-subtle grid grid-cols-3 gap-sm">
+      <!-- 1. Favoritar (♥) -->
+      <button id="lb-fav-btn" type="button" aria-pressed="true" class="tap-target flex flex-col items-center justify-center gap-xs py-xs rounded-sm bg-elevated text-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm">Favoritar</span>
+      </button>
+
+      <!-- 2. Baixar foto (alta resolução) -->
+      <button type="button" class="tap-target flex flex-col items-center justify-center gap-xs py-xs rounded-sm bg-elevated text-ink transition-colors duration-state-change ease-state-change hover:bg-bg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+        <span class="font-label text-label-sm">Baixar foto</span>
+      </button>
+
+      <!-- 3. Compartilhar -->
+      <button type="button" class="tap-target flex flex-col items-center justify-center gap-xs py-xs rounded-sm bg-elevated text-ink transition-colors duration-state-change ease-state-change hover:bg-bg">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+        <span class="font-label text-label-sm">Compartilhar</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="365fa2f0d36413ca===../../images/wedding_cover_vertical.jpg|||38c46eeeee0c6180===../../images/photo_editorial_2.jpg|||a6de5a14259b78aa===../../images/wedding_making_of.jpg">
+    (function () {
+      const slides = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDI8sM0NJHt0oUGwI4ic8L9tP0m4oQvK5oqDmtzA0Tw73rZ53UVEFhwe9tjhI-xneyBqtBRj7zEmwZYkWsdToTolpnDMl7wLD_-nmfZvl4espvnaQtwZgtOmuNCMKGOratrJZ_oB1mZ_WLa7JoRIH3Mvd7fzsPnsZZnPpXzAfiVq9vAhf3aAP1LvjHcusv3cS3AqPXWCp8xfMEY69z7ycBwmT8tetajhJy-Hdq3vl_KiAingJ5EzTw99JtlA7yUYHw', num: 14, moment: 'Cerimônia · IMG_0428.JPG', fav: true },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDFjWXQ6GzoQNbgJgXx_qfJXUs-JVstR3g60YHY_p9aKF6wGEwLIvxcZPQMj_U2mW5Tu9Nd1CXMUic96jP_f71YPzwVV21ISj56QYziCMP8qhnRPzAZdM81snIJ7KRmI_SMVe-aRy5C7i55cIKGPJm0EbUT7j9YqQavl4Of3wXywp87meyfhTPnzp6P_tX8oMP-LQMA4BLSx8Wd_eeHr2RfNT3LGrccpa8ImQDLPz0gVkV5cbqDV3o6ml8v', num: 15, moment: 'Cerimônia · IMG_0429.JPG', fav: false },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDB0FyWxcqy2tQ6TIBr-Lw39DfmylsMlQdgir6wUiHeYpNQpridKoaATE27hC4hI1WdhXMuX3g-J2wKPQSLdg_jvivuVHque2WwyxQ1DzFgGfBqwpWe00jrRRJSbZBJKFYgk6bb3saHATlnMkQS5QnneriF4hPYwHbvuj6w_0iQjkI_pZL7DVk0S9uoRCifl_Kqsr7aiNdIuHKTJKPiXNdcz9-6rZ_cY-LaOvufoapmpbeOizVZw5DQHvtN', num: 16, moment: 'Making Of · IMG_0112.JPG', fav: true }
+      ];
+      let idx = 0;
+
+      const img = document.getElementById('lb-image');
+      const counter = document.getElementById('lb-counter');
+      const moment = document.getElementById('lb-moment');
+      const favBtn = document.getElementById('lb-fav-btn');
+      const prevBtn = document.getElementById('lb-prev');
+      const nextBtn = document.getElementById('lb-next');
+
+      function renderSlide() {
+        const s = slides[idx];
+        if (img) img.src = s.src;
+        if (counter) counter.textContent = s.num + ' / 684';
+        if (moment) moment.textContent = s.moment;
+        if (favBtn) {
+          favBtn.setAttribute('aria-pressed', String(s.fav));
+          const icon = favBtn.querySelector('.material-symbols-outlined');
+          if (s.fav) {
+            favBtn.classList.remove('text-ink');
+            favBtn.classList.add('text-primary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            favBtn.classList.remove('text-primary');
+            favBtn.classList.add('text-ink');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          slides[idx].fav = !slides[idx].fav;
+          renderSlide();
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          idx = (idx - 1 + slides.length) % slides.length;
+          renderSlide();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          idx = (idx + 1) % slides.length;
+          renderSlide();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin — LumeDrive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .admin-sidebar { width: 232px; }
+    .sem-ok { background-color: #22C55E; }
+    .sem-warn { background-color: #E59E0D; }
+    .sem-err { background-color: #EF4444; }
+    .sem-cont { background-color: #0E7F91; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SIDEBAR ESQUERDA (232px, #14171C) -->
+    <aside class="w-full lg:w-[232px] shrink-0 bg-surface border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between min-h-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <!-- Topo: • LUMEDRIVE + badge ADMIN -->
+        <div class="h-14 px-lg border-b border-border-subtle flex items-center justify-between gap-sm">
+          <a href="#" class="inline-flex items-center gap-sm" aria-label="LumeDrive Admin">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+            <span class="font-brand text-label-md tracking-wider text-ink">
+              <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+            </span>
+          </a>
+          <span class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle font-mono text-mono-sm text-primary">ADMIN</span>
+        </div>
+
+        <!-- Seções de menu -->
+        <nav aria-label="Navegação administrativa" class="p-md flex flex-row lg:flex-col gap-lg overflow-x-auto">
+          <!-- Grupo OPERAÇÃO -->
+          <div class="flex flex-row lg:flex-col gap-xs shrink-0">
+            <span class="hidden lg:block px-sm pb-xs font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Operação</span>
+
+            <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-sm rounded-sm bg-elevated text-ink border border-border-subtle shrink-0">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md">Visão Geral</span>
+            </a>
+
+            <a href="#tenants" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+              <span class="font-label text-label-md">Assinantes (Tenants)</span>
+            </a>
+
+            <a href="#continuidade" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+              <span class="font-label text-label-md">Galerias &amp; Continuidade</span>
+            </a>
+
+            <a href="#planos" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              <span class="font-label text-label-md">Planos &amp; Cobrança</span>
+            </a>
+          </div>
+
+          <!-- Grupo SISTEMA -->
+          <div class="flex flex-row lg:flex-col gap-xs shrink-0">
+            <span class="hidden lg:block px-sm pb-xs font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Sistema</span>
+
+            <a href="#saude" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+              <span class="font-label text-label-md">Saúde API Drive / Workers</span>
+            </a>
+
+            <a href="/demo" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">science</span>
+              <span class="font-label text-label-md">Modo Demo (/demo)</span>
+            </a>
+
+            <a href="#logs" class="flex items-center gap-sm px-sm py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-elevated transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+              <span class="font-label text-label-md">Logs &amp; Suporte</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Rodapé discreto da sidebar -->
+      <div class="p-md border-t border-border-subtle hidden lg:flex items-center justify-between">
+        <span class="font-mono text-mono-sm text-ink-muted">v2.4.1-prod</span>
+        <span class="font-mono text-mono-sm text-ink-secondary">Fundador</span>
+      </div>
+    </aside>
+
+    <!-- ÁREA OPERACIONAL PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. TOPBAR -->
+      <header class="px-xl py-md border-b border-border-subtle bg-bg flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-lg">
+          <h1 class="font-headline text-title-lg text-ink">Visão Geral da Plataforma</h1>
+
+          <!-- Seletor de período (7d · 30d · 90d) -->
+          <div role="group" aria-label="Período de análise" class="inline-flex items-center bg-surface border border-border-subtle rounded-sm p-xs gap-xs">
+            <button type="button" data-period="7d" aria-pressed="true" class="px-sm py-xs rounded-sm bg-elevated text-ink font-mono text-mono-sm">7d</button>
+            <button type="button" data-period="30d" aria-pressed="false" class="px-sm py-xs rounded-sm text-ink-muted hover:text-ink font-mono text-mono-sm">30d</button>
+            <button type="button" data-period="90d" aria-pressed="false" class="px-sm py-xs rounded-sm text-ink-muted hover:text-ink font-mono text-mono-sm">90d</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <!-- Indicador de saúde em tempo real -->
+          <div class="inline-flex items-center gap-sm px-md py-sm rounded-sm bg-surface border border-border-subtle">
+            <span class="w-2 h-2 rounded-full sem-ok shrink-0" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">Workers &amp; Drive API: 99,98%</span>
+          </div>
+
+          <!-- Busca global -->
+          <div class="relative">
+            <label for="admin-search" class="sr-only">Buscar criador, domínio ou slug</label>
+            <span class="material-symbols-outlined text-title-lg text-ink-muted absolute left-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="admin-search" type="search" placeholder="Buscar criador, domínio ou slug..." class="w-64 pl-2xl pr-md py-sm rounded-sm bg-surface border border-border-subtle text-ink placeholder:text-ink-muted font-body text-label-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl flex flex-col gap-xl">
+
+        <!-- 3. GRADE DE 4 KPIs EXECUTIVOS -->
+        <section aria-label="Indicadores executivos" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">MRR Atual</span>
+            <p class="font-mono text-headline-md text-ink tabular-nums">R$ 8.420,00</p>
+            <div class="flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full sem-ok shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">+12,4% vs. mês anterior</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">Assinantes Ativos</span>
+            <p class="font-mono text-headline-md text-ink tabular-nums">168</p>
+            <p class="font-mono text-mono-sm text-ink-muted tabular-nums">Essencial: 72 · Estúdio: 74 · 360°: 22</p>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">Galerias Publicadas</span>
+            <p class="font-mono text-headline-md text-ink tabular-nums">1.284</p>
+            <div class="flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full sem-cont shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">41 em Modo Continuidade</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-ink-muted">Conversão /demo → Conta</span>
+            <p class="font-mono text-headline-md text-ink tabular-nums">6,8%</p>
+            <p class="font-mono text-mono-sm text-ink-muted tabular-nums">312 testes nos últimos 7d</p>
+          </article>
+        </section>
+
+        <!-- 4. BLOCO INTERMEDIÁRIO (2 COLUNAS: 65% / 35%) -->
+        <section aria-label="Distribuição e saúde técnica" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- Esquerda (65% -> 8 cols): Distribuição de Planos & Perfis -->
+          <article class="lg:col-span-8 bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-xl">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-headline text-label-lg text-ink">Distribuição de Planos &amp; Perfis</h2>
+              <span class="font-mono text-mono-sm text-ink-muted tabular-nums">168 tenants ativos</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl">
+              <!-- Barras horizontais por Plano -->
+              <div class="flex flex-col gap-md">
+                <span class="font-mono text-mono-sm text-ink-muted uppercase">Por plano</span>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink">Essencial (R$ 24,90)</span>
+                    <span class="text-ink-secondary tabular-nums">72 · 42,9%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-ink-secondary rounded-full" style="width: 42.9%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink">Estúdio (R$ 49,90)</span>
+                    <span class="text-ink-secondary tabular-nums">74 · 44,0%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 44%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink">Audiovisual 360° (R$ 99,90)</span>
+                    <span class="text-ink-secondary tabular-nums">22 · 13,1%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-ink-muted rounded-full" style="width: 13.1%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Barras horizontais por Perfil -->
+              <div class="flex flex-col gap-md">
+                <span class="font-mono text-mono-sm text-ink-muted uppercase">Por perfil de entrega</span>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>Fotógrafo</span>
+                    <span class="text-ink-secondary tabular-nums">104 · 61,9%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-accent-photo rounded-full" style="width: 61.9%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-accent-video" aria-hidden="true"></span>Videomaker</span>
+                    <span class="text-ink-secondary tabular-nums">38 · 22,6%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-accent-video rounded-full" style="width: 22.6%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between font-mono text-mono-sm">
+                    <span class="text-ink inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>Storyteller</span>
+                    <span class="text-ink-secondary tabular-nums">26 · 15,5%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-bg overflow-hidden">
+                    <div class="h-full bg-accent-story rounded-full" style="width: 15.5%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Direita (35% -> 4 cols): Saúde Técnica & Alertas -->
+          <article id="saude" class="lg:col-span-4 bg-surface border border-border-subtle rounded-md p-lg flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-label-lg text-ink">Saúde Técnica &amp; Alertas</h2>
+              <span class="font-mono text-mono-sm text-ink-muted">Tempo real</span>
+            </div>
+
+            <ul class="flex flex-col divide-y divide-border-subtle">
+              <li class="py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-2 h-2 rounded-full sem-warn shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-ink">Token Google Drive expirado</span>
+                    <span class="font-body text-label-sm text-ink-muted">Contas precisando reconectar</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">2</span>
+              </li>
+
+              <li class="py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-2 h-2 rounded-full sem-ok shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-ink">Latência média Cloudflare Worker</span>
+                    <span class="font-body text-label-sm text-ink-muted">Edge São Paulo (GRU)</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-ink tabular-nums">42 ms</span>
+              </li>
+
+              <li class="py-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-2 h-2 rounded-full sem-ok shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-ink">Falhas de sincronização (24h)</span>
+                    <span class="font-body text-label-sm text-ink-muted">Drive API v3 webhooks</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-ink tabular-nums">0</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 5. TABELA PRINCIPAL — ASSINANTES RECENTES & GESTÃO DE TENANTS -->
+        <section id="tenants" class="bg-surface border border-border-subtle rounded-md overflow-hidden flex flex-col">
+          <!-- Cabeçalho + Filtros rápidos -->
+          <div class="px-lg py-md border-b border-border-subtle flex flex-wrap items-center justify-between gap-md">
+            <h2 class="font-headline text-label-lg text-ink">Assinantes Recentes &amp; Gestão de Tenants</h2>
+
+            <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Filtrar assinantes">
+              <button role="tab" type="button" data-tenant-filter="all" aria-selected="true" class="px-md py-xs rounded-sm bg-elevated text-ink border border-border-subtle font-label text-label-sm">Todos</button>
+              <button role="tab" type="button" data-tenant-filter="ativo" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Ativos</button>
+              <button role="tab" type="button" data-tenant-filter="trial" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Trial</button>
+              <button role="tab" type="button" data-tenant-filter="continuidade" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Inadimplentes (Continuidade)</button>
+              <button role="tab" type="button" data-tenant-filter="erro" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Erro Drive</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-bg">
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase">Criador / Estúdio</th>
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase">Perfil</th>
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase">Plano</th>
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase">Galerias</th>
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase">Status</th>
+                  <th scope="col" class="px-lg py-sm font-mono text-mono-sm text-ink-muted uppercase text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <!-- Linha 1: Ativo -->
+                <tr data-tenant-row="ativo" class="h-12 hover:bg-elevated transition-colors duration-state-change ease-state-change">
+                  <td class="px-lg py-sm">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md text-ink">Lucas Paschoal Fotografia</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">lucas@paschoal.studio</span>
+                    </div>
+                  </td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-ink-secondary">
+                      <span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>Fotógrafo
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink">Estúdio</td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink-secondary tabular-nums">14 ativas</td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-bg border border-border-subtle font-mono text-mono-sm text-ink">
+                      <span class="w-2 h-2 rounded-full sem-ok" aria-hidden="true"></span>Ativo
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm text-right">
+                    <div class="inline-flex items-center gap-xs relative">
+                      <button type="button" class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Acessar como</button>
+                      <button type="button" class="px-sm py-xs rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Ver galerias</button>
+                      <button type="button" data-ctx-toggle aria-label="Mais ações para Lucas Paschoal" class="w-8 h-8 rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Linha 2: Continuidade -->
+                <tr data-tenant-row="continuidade" class="h-12 hover:bg-elevated transition-colors duration-state-change ease-state-change">
+                  <td class="px-lg py-sm">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md text-ink">Casa Bruta Filmes</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">contato@casabruta.tv</span>
+                    </div>
+                  </td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-ink-secondary">
+                      <span class="w-2 h-2 rounded-full bg-accent-video" aria-hidden="true"></span>Videomaker
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink">360°</td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink-secondary tabular-nums">12 ativas</td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-accent-story text-on-accent-story font-mono text-mono-sm">
+                      Continuidade
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Acessar como</button>
+                      <button type="button" class="px-sm py-xs rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Ver galerias</button>
+                      <button type="button" data-ctx-toggle aria-label="Mais ações para Casa Bruta Filmes" class="w-8 h-8 rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Linha 3: Ativo (Storyteller) -->
+                <tr data-tenant-row="ativo" class="h-12 hover:bg-elevated transition-colors duration-state-change ease-state-change">
+                  <td class="px-lg py-sm">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md text-ink">Marina Prado Social</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">marina@prado.social</span>
+                    </div>
+                  </td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-ink-secondary">
+                      <span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>Storyteller
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink">Estúdio</td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink-secondary tabular-nums">9 ativas</td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-bg border border-border-subtle font-mono text-mono-sm text-ink">
+                      <span class="w-2 h-2 rounded-full sem-ok" aria-hidden="true"></span>Ativo
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Acessar como</button>
+                      <button type="button" class="px-sm py-xs rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Ver galerias</button>
+                      <button type="button" data-ctx-toggle aria-label="Mais ações para Marina Prado Social" class="w-8 h-8 rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Linha 4: Erro Drive -->
+                <tr data-tenant-row="erro" class="h-12 hover:bg-elevated transition-colors duration-state-change ease-state-change">
+                  <td class="px-lg py-sm">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md text-ink">Estúdio Nômade</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">oi@estudionomade.com.br</span>
+                    </div>
+                  </td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-ink-secondary">
+                      <span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>Fotógrafo
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink">Essencial</td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink-secondary tabular-nums">6 ativas</td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-bg border border-border-subtle font-mono text-mono-sm text-ink">
+                      <span class="w-2 h-2 rounded-full sem-err" aria-hidden="true"></span>Erro Drive
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Acessar como</button>
+                      <button type="button" class="px-sm py-xs rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Ver galerias</button>
+                      <button type="button" data-ctx-toggle aria-label="Mais ações para Estúdio Nômade" class="w-8 h-8 rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Linha 5: Trial -->
+                <tr data-tenant-row="trial" class="h-12 hover:bg-elevated transition-colors duration-state-change ease-state-change">
+                  <td class="px-lg py-sm">
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-md text-ink">Rafael Moura Retratos</span>
+                      <span class="font-mono text-mono-sm text-ink-muted">rafael@mourafoto.br</span>
+                    </div>
+                  </td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-ink-secondary">
+                      <span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>Fotógrafo
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink">Essencial</td>
+                  <td class="px-lg py-sm font-mono text-mono-sm text-ink-secondary tabular-nums">2 ativas</td>
+                  <td class="px-lg py-sm">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-bg border border-border-subtle font-mono text-mono-sm text-ink">
+                      <span class="w-2 h-2 rounded-full sem-warn" aria-hidden="true"></span>Trial (4d)
+                    </span>
+                  </td>
+                  <td class="px-lg py-sm text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Acessar como</button>
+                      <button type="button" class="px-sm py-xs rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm">Ver galerias</button>
+                      <button type="button" data-ctx-toggle aria-label="Mais ações para Rafael Moura" class="w-8 h-8 rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Menu de contexto flutuante (ações de ajuste/suspensão) -->
+  <div id="tenant-ctx-menu" role="menu" hidden class="fixed z-50 w-48 bg-elevated border border-border-subtle rounded-md p-xs flex flex-col gap-xs">
+    <button type="button" role="menuitem" class="w-full text-left px-md py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">Pausar / Ajustar plano</button>
+    <button type="button" role="menuitem" class="w-full text-left px-md py-sm rounded-sm text-ink-secondary hover:text-ink hover:bg-surface font-label text-label-sm">Forçar re-sync Drive</button>
+    <div class="border-t border-border-subtle my-xs"></div>
+    <button type="button" role="menuitem" class="w-full text-left px-md py-sm rounded-sm text-ink hover:bg-surface font-label text-label-sm">Suspender conta</button>
+  </div>
+
+  <script>
+    (function () {
+      // Period selector
+      const periodBtns = document.querySelectorAll('[data-period]');
+      periodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          periodBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-elevated', 'text-ink');
+            b.classList.add('text-ink-muted');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('text-ink-muted');
+          btn.classList.add('bg-elevated', 'text-ink');
+        });
+      });
+
+      // Tenant table filter
+      const filterTabs = document.querySelectorAll('[data-tenant-filter]');
+      const rows = document.querySelectorAll('[data-tenant-row]');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const f = tab.getAttribute('data-tenant-filter');
+          filterTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-elevated', 'text-ink', 'border', 'border-border-subtle');
+            t.classList.add('text-ink-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-ink-muted');
+          tab.classList.add('bg-elevated', 'text-ink', 'border', 'border-border-subtle');
+
+          rows.forEach(function (row) {
+            if (f === 'all' || row.getAttribute('data-tenant-row') === f) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Context menu for destructive/plan actions
+      const ctxMenu = document.getElementById('tenant-ctx-menu');
+      const ctxToggles = document.querySelectorAll('[data-ctx-toggle]');
+      ctxToggles.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const rect = btn.getBoundingClientRect();
+          if (ctxMenu) {
+            ctxMenu.style.top = (rect.bottom + 4) + 'px';
+            ctxMenu.style.left = Math.max(16, rect.right - 192) + 'px';
+            ctxMenu.toggleAttribute('hidden');
+          }
+        });
+      });
+      document.addEventListener('click', function () {
+        if (ctxMenu) ctxMenu.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

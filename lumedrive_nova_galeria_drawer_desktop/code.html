@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Galeria — LumeDrive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-paper-light: #F5F2EC;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .ld-drive-dot { background-color: #22C55E; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FUNDO DO PAINEL (SIDEBAR + CONTEÚDO EMBAIXO DO DRAWER) -->
+    <aside class="hidden lg:flex w-60 shrink-0 bg-surface border-r border-border-subtle flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-xl border-b border-border-subtle flex items-center">
+          <span class="inline-flex items-center gap-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+            <span class="font-brand text-label-lg tracking-wider text-ink">
+              <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+            </span>
+          </span>
+        </div>
+        <div class="p-md flex flex-col gap-xs">
+          <div class="flex items-center gap-md px-md py-sm rounded-sm bg-elevated text-ink border border-border-subtle">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">photo_library</span>
+            <span class="font-label text-label-md">Galerias</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded-sm text-ink-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
+            <span class="font-label text-label-md">Identidade do Estúdio</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded-sm text-ink-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-md">Conexão Google Drive</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded-sm text-ink-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-md">Plano &amp; Assinatura</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-lg border-t border-border-subtle">
+        <div class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-bg border border-border-subtle">
+          <span class="w-2 h-2 rounded-full ld-drive-dot" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-ink-secondary">Drive Conectado</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE FUNDO ATENUADA -->
+    <div class="flex-1 bg-bg opacity-40 p-2xl hidden md:block" aria-hidden="true">
+      <div class="flex items-center justify-between border-b border-border-subtle pb-lg mb-2xl">
+        <div>
+          <h2 class="font-headline text-headline-md text-ink">Suas Galerias</h2>
+          <p class="font-mono text-mono-sm text-ink-muted">14 ativas · 3 aguardando seleção</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-xl">
+        <div class="h-56 bg-surface border border-border-subtle rounded-md"></div>
+        <div class="h-56 bg-surface border border-border-subtle rounded-md"></div>
+      </div>
+    </div>
+
+    <!-- 6. DRAWER LATERAL "+ NOVA GALERIA" (FLUXO DE 3 PASSOS) -->
+    <div role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full md:w-[520px] shrink-0 bg-surface border-l border-border-subtle min-h-[1024px] flex flex-col justify-between z-20 ml-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Topo do Drawer -->
+      <header class="px-xl py-lg border-b border-border-subtle flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm text-primary uppercase">Espelhar pasta do Drive</span>
+          <h1 id="drawer-title" class="font-headline text-headline-md text-ink">Nova Galeria</h1>
+        </div>
+        <a href="../lumedrive-creator-dashboard-desktop/CreatorDashboardDesktop.html" aria-label="Fechar painel" class="w-10 h-10 rounded-sm bg-elevated border border-border-subtle flex items-center justify-center text-ink-secondary hover:text-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Corpo do Drawer: 3 Passos sem fricção -->
+      <div class="p-xl flex-1 flex flex-col gap-2xl overflow-y-auto">
+
+        <!-- PASSO 1: Colar link ou selecionar pasta do Google Drive -->
+        <section class="flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-ink-muted">PASSO 01 / ORIGEM GOOGLE DRIVE</span>
+            <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-ink-secondary">
+              <span class="w-2 h-2 rounded-full ld-drive-dot" aria-hidden="true"></span>
+              Pasta lida
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="drive-url-input" class="font-label text-label-md text-ink">Link ou pasta do Google Drive</label>
+            <div class="flex gap-sm">
+              <input id="drive-url-input" type="url" value="https://drive.google.com/drive/folders/1A8xK_CamilaRafael" class="flex-1 px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink font-mono text-mono-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" class="px-md py-sm rounded-sm bg-bg border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-sm shrink-0">
+                Selecionar pasta
+              </button>
+            </div>
+          </div>
+
+          <!-- Prévia automática das subpastas -->
+          <div class="bg-bg border border-border-subtle rounded-md p-md flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-ink-muted">SUBPASTAS DETECTADAS (VIRAM ABAS NA GALERIA)</span>
+            <div class="flex flex-wrap gap-sm">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-elevated border border-border-subtle font-label text-label-sm text-ink">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">folder</span>
+                Making Of <span class="font-mono text-mono-sm text-ink-muted tabular-nums">(94)</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-elevated border border-border-subtle font-label text-label-sm text-ink">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">folder</span>
+                Cerimônia <span class="font-mono text-mono-sm text-ink-muted tabular-nums">(312)</span>
+              </span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-elevated border border-border-subtle font-label text-label-sm text-ink">
+                <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">folder</span>
+                Festa <span class="font-mono text-mono-sm text-ink-muted tabular-nums">(278)</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASSO 2: Escolher perfil de visualização e tema -->
+        <section class="flex flex-col gap-md pt-lg border-t border-border-subtle">
+          <span class="font-mono text-mono-sm text-ink-muted">PASSO 02 / PERFIL E TEMA</span>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-ink">Perfil de visualização</span>
+            <div class="grid grid-cols-3 gap-sm">
+              <button type="button" data-drawer-profile="photo" aria-pressed="true" class="p-md rounded-sm bg-accent-photo text-on-accent-photo flex flex-col items-start gap-xs text-left">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-sm">Fotógrafo</span>
+              </button>
+
+              <button type="button" data-drawer-profile="video" aria-pressed="false" class="p-md rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink flex flex-col items-start gap-xs text-left">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+                <span class="font-label text-label-sm">Videomaker</span>
+              </button>
+
+              <button type="button" data-drawer-profile="story" aria-pressed="false" class="p-md rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink flex flex-col items-start gap-xs text-left">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+                <span class="font-label text-label-sm">Storyteller</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-ink">Tema da galeria</span>
+            <div class="grid grid-cols-2 gap-sm">
+              <button type="button" data-drawer-theme="dark" aria-pressed="true" class="p-md rounded-sm bg-bg border-2 border-primary flex items-center gap-md text-left">
+                <span class="w-5 h-5 rounded-full bg-bg border border-border-subtle shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-ink">Palco Escuro</span>
+                  <span class="font-mono text-mono-sm text-ink-muted">#0E1013</span>
+                </div>
+              </button>
+
+              <button type="button" data-drawer-theme="light" aria-pressed="false" class="p-md rounded-sm bg-elevated border border-border-subtle flex items-center gap-md text-left hover:bg-bg">
+                <span class="w-5 h-5 rounded-full bg-paper-light border border-border-subtle shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-ink">Papel Editorial</span>
+                  <span class="font-mono text-mono-sm text-ink-muted">#F5F2EC</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASSO 3: Título e senha opcional -->
+        <section class="flex flex-col gap-md pt-lg border-t border-border-subtle">
+          <span class="font-mono text-mono-sm text-ink-muted">PASSO 03 / DETALHES DA ENTREGA</span>
+
+          <div class="flex flex-col gap-xs">
+            <label for="gallery-title-input" class="font-label text-label-md text-ink">Título da galeria</label>
+            <input id="gallery-title-input" type="text" value="Casamento Camila &amp; Rafael" class="px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink font-body text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="gallery-pass-input" class="font-label text-label-md text-ink">Senha de acesso (opcional)</label>
+            <input id="gallery-pass-input" type="text" placeholder="Deixe vazio para acesso direto pelo link" class="px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-label-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Rodapé do Drawer -->
+      <footer class="px-xl py-lg border-t border-border-subtle bg-bg flex items-center justify-between gap-md">
+        <a href="../lumedrive-creator-dashboard-desktop/CreatorDashboardDesktop.html" class="px-lg py-sm rounded-sm bg-surface border border-border-subtle text-ink-secondary hover:text-ink font-label text-label-md">
+          Cancelar
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-sm rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-paper-light hover:text-ink-dark">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Publicar Galeria</span>
+        </button>
+      </footer>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const pBtns = document.querySelectorAll('[data-drawer-profile]');
+      const pStyles = {
+        photo: ['bg-accent-photo', 'text-on-accent-photo'],
+        video: ['bg-accent-video', 'text-on-accent-video'],
+        story: ['bg-accent-story', 'text-on-accent-story']
+      };
+      pBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-drawer-profile');
+          pBtns.forEach(function (b) {
+            const k = b.getAttribute('data-drawer-profile');
+            b.setAttribute('aria-pressed', 'false');
+            pStyles[k].forEach(function (c) { b.classList.remove(c); });
+            b.classList.add('bg-elevated', 'border', 'border-border-subtle', 'text-ink-secondary');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-elevated', 'border', 'border-border-subtle', 'text-ink-secondary');
+          pStyles[key].forEach(function (c) { btn.classList.add(c); });
+        });
+      });
+
+      const tBtns = document.querySelectorAll('[data-drawer-theme]');
+      tBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-bg', 'border-2', 'border-primary');
+            b.classList.add('bg-elevated', 'border', 'border-border-subtle');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-elevated', 'border', 'border-border-subtle');
+          btn.classList.add('bg-bg', 'border-2', 'border-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

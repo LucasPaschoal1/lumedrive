@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumeDrive — Adesão &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-brand { font-family: 'Montserrat', sans-serif; letter-spacing: 0.04em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .bg-status-ok { background-color: #22C55E; }
+    .text-status-ok { color: #22C55E; }
+    .border-status-ok { border-color: #22C55E; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOPBAR MINIMALISTA -->
+  <header class="bg-surface border-b border-border-subtle">
+    <div class="max-w-7xl mx-auto px-lg sm:px-2xl min-h-[64px] py-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex flex-wrap items-center gap-lg sm:gap-xl">
+        <a href="../lumedrive-landing-desktop/LumeDriveLandingDesktop.html" class="inline-flex items-center gap-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-brand text-label-lg text-ink tracking-wider">
+            <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+          </span>
+        </a>
+        <span class="hidden sm:inline-block w-px h-4 bg-border-subtle" aria-hidden="true"></span>
+        <a href="../lumedrive-landing-desktop/LumeDriveLandingDesktop.html#planos" class="inline-flex items-center gap-xs text-ink-muted hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Voltar aos planos</span>
+        </a>
+      </div>
+
+      <div class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-bg border border-border-subtle">
+        <span class="material-symbols-outlined text-label-md text-status-ok" aria-hidden="true">lock</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-secondary">Ambiente seguro · SSL 256-bit</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN CHECKOUT (62% / 38%) -->
+  <main class="max-w-7xl mx-auto px-lg sm:px-2xl py-2xl">
+    <div class="mb-2xl">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink text-balance">
+        Ative seu estúdio no LumeDrive
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary mt-xs text-pretty">
+        Configure sua assinatura em menos de 2 minutos e conecte seu Google Drive logo em seguida.
+      </p>
+    </div>
+
+    <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-[62fr_38fr] gap-2xl items-start" novalidate>
+
+      <!-- COLUNA ESQUERDA — FLUXO DE ADESÃO (4 BLOCOS NUMERADOS) -->
+      <div class="flex flex-col gap-xl min-w-0">
+
+        <!-- BLOCO 01 — Escolha do Plano & Perfil -->
+        <section aria-labelledby="step-01-title" class="bg-surface border border-border-subtle rounded-lg p-lg sm:p-xl flex flex-col gap-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-primary tabular-nums">01</span>
+              <h2 id="step-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Escolha do Plano &amp; Perfil</h2>
+            </div>
+
+            <!-- Toggle Mensal / Anual -->
+            <div role="radiogroup" aria-label="Ciclo de cobrança" class="inline-flex items-center p-xs rounded-sm bg-bg border border-border-subtle self-start sm:self-auto">
+              <button type="button" data-billing="monthly" aria-checked="true" role="radio" class="billing-toggle px-md py-xs rounded-sm bg-elevated text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Mensal</span>
+              </button>
+              <button type="button" data-billing="annual" aria-checked="false" role="radio" class="billing-toggle inline-flex items-center gap-xs px-md py-xs rounded-sm bg-transparent text-ink-muted hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Anual</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">2 meses grátis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Cards de Plano -->
+          <div role="radiogroup" aria-label="Planos disponíveis" class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <!-- Plano Essencial -->
+            <button type="button" role="radio" aria-checked="false" data-plan="essencial" data-plan-name="Essencial" data-monthly="24,90" data-annual="249,00" data-annual-monthly="20,75" class="plan-card text-left flex flex-col justify-between gap-md p-lg rounded-md bg-elevated border border-border-subtle hover:border-ink-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary h-full">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Essencial</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Espelho base do Drive + favoritas ♥</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-baseline gap-xs">
+                <span data-design-text-token="mono-md" class="plan-price font-mono text-mono-md text-ink tabular-nums">R$ 24,90</span>
+                <span data-design-text-token="mono-sm" class="plan-period font-mono text-mono-sm text-ink-muted">/mês</span>
+              </div>
+            </button>
+
+            <!-- Plano Estúdio (Selecionado) -->
+            <button type="button" role="radio" aria-checked="true" data-plan="estudio" data-plan-name="Estúdio" data-monthly="49,90" data-annual="499,00" data-annual-monthly="41,58" class="plan-card text-left flex flex-col justify-between gap-md p-lg rounded-md bg-elevated border border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary h-full">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Estúdio ★</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Ativo</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-secondary">Marca do criador + fluxos dedicados</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-baseline gap-xs">
+                <span data-design-text-token="mono-md" class="plan-price font-mono text-mono-md text-ink tabular-nums">R$ 49,90</span>
+                <span data-design-text-token="mono-sm" class="plan-period font-mono text-mono-sm text-ink-muted">/mês</span>
+              </div>
+            </button>
+
+            <!-- Plano Audiovisual 360° -->
+            <button type="button" role="radio" aria-checked="false" data-plan="360" data-plan-name="Audiovisual 360°" data-monthly="99,90" data-annual="999,00" data-annual-monthly="83,25" class="plan-card text-left flex flex-col justify-between gap-md p-lg rounded-md bg-elevated border border-border-subtle hover:border-ink-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary h-full">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Audiovisual 360°</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Multi-perfil Foto + Vídeo + Story</p>
+              </div>
+              <div class="pt-sm border-t border-border-subtle flex items-baseline gap-xs">
+                <span data-design-text-token="mono-md" class="plan-price font-mono text-mono-md text-ink tabular-nums">R$ 99,90</span>
+                <span data-design-text-token="mono-sm" class="plan-period font-mono text-mono-sm text-ink-muted">/mês</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Seletor rápido de perfil principal -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Perfil principal do estúdio</span>
+            <div role="radiogroup" aria-label="Perfil principal" class="flex flex-wrap items-center gap-sm">
+              <button type="button" role="radio" aria-checked="true" data-profile="photo" data-profile-label="Fotógrafo" class="profile-pill inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-accent-photo text-on-accent-photo transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="w-2 h-2 rounded-full bg-ink-dark" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Fotógrafo</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-profile="video" data-profile-label="Videomaker" class="profile-pill inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-elevated text-ink border border-border-subtle hover:border-ink-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="w-2 h-2 rounded-full bg-accent-video" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Videomaker</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-profile="story" data-profile-label="Storyteller" class="profile-pill inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-elevated text-ink border border-border-subtle hover:border-ink-muted transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Storyteller</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO 02 — Dados do Cliente & Estúdio -->
+        <section aria-labelledby="step-02-title" class="bg-surface border border-border-subtle rounded-lg p-lg sm:p-xl flex flex-col gap-xl">
+          <div class="flex items-center gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-primary tabular-nums">02</span>
+            <h2 id="step-02-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Dados do Cliente &amp; Estúdio</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <label for="full-name" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Nome completo</label>
+              <input id="full-name" type="text" value="Lucas Paschoal" placeholder="Ex.: Lucas Paschoal" autocomplete="name" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="studio-name" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Nome do Estúdio / Marca</label>
+              <input id="studio-name" type="text" value="Lucas Paschoal Fotografia" placeholder="Como aparecerá para os clientes" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Como aparecerá para os clientes nas galerias.</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="email" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">E-mail</label>
+              <input id="email" type="email" value="lucas@paschoal.studio" placeholder="Preferencialmente o mesmo do Google Drive" autocomplete="email" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Preferencialmente o mesmo do Google Drive.</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="whatsapp" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">WhatsApp</label>
+              <input id="whatsapp" type="tel" value="(19) 99814-2207" placeholder="(00) 00000-0000" autocomplete="tel" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <label for="tax-id" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">CPF ou CNPJ</label>
+              <input id="tax-id" type="text" value="34.812.905/0001-42" placeholder="000.000.000-00 ou 00.000.000/0001-00" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Utilizado apenas para emissão de nota fiscal eletrônica.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO 03 — Localização & Endereço de Faturamento -->
+        <section aria-labelledby="step-03-title" class="bg-surface border border-border-subtle rounded-lg p-lg sm:p-xl flex flex-col gap-xl">
+          <div class="flex items-center gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-primary tabular-nums">03</span>
+            <h2 id="step-03-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Localização &amp; Endereço de Faturamento</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-lg">
+            <div class="flex flex-col gap-xs sm:col-span-3">
+              <div class="flex items-center justify-between gap-xs">
+                <label for="cep" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">CEP</label>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted">Preenchimento automático</span>
+              </div>
+              <input id="cep" type="text" value="13610-000" placeholder="00000-000" autocomplete="postal-code" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-3">
+              <label for="country" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">País</label>
+              <select id="country" autocomplete="country-name" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                <option value="BR" selected>Brasil</option>
+                <option value="PT">Portugal</option>
+                <option value="US">Estados Unidos</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-4">
+              <label for="street" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Endereço / Rua</label>
+              <input id="street" type="text" value="Rua Rafael de Barros" placeholder="Nome da rua ou avenida" autocomplete="street-address" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <label for="number" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Número</label>
+              <input id="number" type="text" value="418" placeholder="Nº" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-3">
+              <label for="complement" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Complemento</label>
+              <input id="complement" type="text" value="Sala 04" placeholder="Sala, bloco, apto (opcional)" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-3">
+              <label for="neighborhood" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Bairro</label>
+              <input id="neighborhood" type="text" value="Centro" placeholder="Bairro" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-4">
+              <label for="city" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Cidade</label>
+              <input id="city" type="text" value="Leme" placeholder="Cidade" autocomplete="address-level2" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <label for="state" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Estado (UF)</label>
+              <select id="state" autocomplete="address-level1" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                <option value="SP" selected>SP</option>
+                <option value="RJ">RJ</option>
+                <option value="MG">MG</option>
+                <option value="PR">PR</option>
+                <option value="SC">SC</option>
+                <option value="RS">RS</option>
+                <option value="BA">BA</option>
+                <option value="DF">DF</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO 04 — Forma de Pagamento -->
+        <section aria-labelledby="step-04-title" class="bg-surface border border-border-subtle rounded-lg p-lg sm:p-xl flex flex-col gap-xl">
+          <div class="flex items-center gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-elevated border border-border-subtle text-primary tabular-nums">04</span>
+            <h2 id="step-04-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Forma de Pagamento</h2>
+          </div>
+
+          <!-- Atalho Express Checkout (1 clique) -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Express Checkout (1 clique)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <button type="button" class="express-btn inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-sm bg-paper-light text-on-paper-light hover:bg-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">phone_iphone</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Apple Pay</span>
+              </button>
+              <button type="button" class="express-btn inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-sm bg-elevated text-ink border border-border-subtle hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Google Pay</span>
+              </button>
+              <button type="button" class="express-btn inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-sm bg-elevated text-ink border border-border-subtle hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mercado Pago</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <span class="flex-1 h-px bg-border-subtle" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">ou pague com</span>
+            <span class="flex-1 h-px bg-border-subtle" aria-hidden="true"></span>
+          </div>
+
+          <!-- Abas de Meio de Pagamento -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-lg">
+            <div role="tablist" aria-label="Meios de pagamento" class="grid grid-cols-2 sm:grid-cols-4 gap-sm bg-bg p-xs rounded-md border border-border-subtle">
+              <button type="button" role="tab" id="tab-card" aria-selected="true" aria-controls="panel-card" data-pay-tab="card" class="pay-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-sm bg-elevated text-ink border border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">credit_card</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cartão</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-pix" aria-selected="false" aria-controls="panel-pix" data-pay-tab="pix" class="pay-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-sm bg-transparent text-ink-muted border border-transparent hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-label-lg text-status-ok" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Pix</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-boleto" aria-selected="false" aria-controls="panel-boleto" data-pay-tab="boleto" class="pay-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-sm bg-transparent text-ink-muted border border-transparent hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Boleto</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-wallets" aria-selected="false" aria-controls="panel-wallets" data-pay-tab="wallets" class="pay-tab inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-sm bg-transparent text-ink-muted border border-transparent hover:text-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Carteiras</span>
+              </button>
+            </div>
+
+            <!-- Painel 1: Cartão de Crédito -->
+            <div role="tabpanel" id="panel-card" aria-labelledby="tab-card" class="pay-panel flex flex-col gap-lg">
+              <div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-border-subtle">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Bandeiras aceitas</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-secondary">Visa · Mastercard · Elo · Amex · Hipercard</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-lg">
+                <div class="flex flex-col gap-xs sm:col-span-4">
+                  <label for="card-number" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Número do cartão</label>
+                  <input id="card-number" type="text" inputmode="numeric" value="4532 •••• •••• 8841" placeholder="0000 0000 0000 0000" autocomplete="cc-number" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                </div>
+
+                <div class="flex flex-col gap-xs sm:col-span-4">
+                  <label for="card-holder" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Nome impresso no cartão</label>
+                  <input id="card-holder" type="text" value="LUCAS PASCHOAL" placeholder="Como está no cartão" autocomplete="cc-name" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                </div>
+
+                <div class="flex flex-col gap-xs sm:col-span-2">
+                  <label for="card-exp" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Validade</label>
+                  <input id="card-exp" type="text" inputmode="numeric" value="09/30" placeholder="MM/AA" autocomplete="cc-exp" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                </div>
+
+                <div class="flex flex-col gap-xs sm:col-span-2">
+                  <label for="card-cvv" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">CVV</label>
+                  <input id="card-cvv" type="text" inputmode="numeric" value="419" placeholder="000" autocomplete="cc-csc" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                </div>
+
+                <div id="installments-wrap" class="flex flex-col gap-xs sm:col-span-4">
+                  <label for="installments" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Parcelamento</label>
+                  <select id="installments" class="min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+                    <option value="1x" selected>1x de R$ 49,90 sem juros (Mensal)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 2: Pix -->
+            <div role="tabpanel" id="panel-pix" aria-labelledby="tab-pix" hidden class="pay-panel flex flex-col gap-lg">
+              <div class="flex items-start gap-md p-md rounded-md bg-bg border border-border-subtle">
+                <span class="w-2.5 h-2.5 rounded-full bg-status-ok mt-1.5 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Pix · Aprovação imediata</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Liberação instantânea do acesso após o pagamento.</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-xl p-lg rounded-md bg-elevated border border-border-subtle">
+                <div class="p-md rounded-sm bg-paper-light shrink-0" aria-label="Prévia do QR Code Pix">
+                  <svg width="108" height="108" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="1" y="1" width="7" height="7" stroke="#121212" stroke-width="2"></rect>
+                    <rect x="3.5" y="3.5" width="2" height="2" fill="#121212"></rect>
+                    <rect x="16" y="1" width="7" height="7" stroke="#121212" stroke-width="2"></rect>
+                    <rect x="18.5" y="3.5" width="2" height="2" fill="#121212"></rect>
+                    <rect x="1" y="16" width="7" height="7" stroke="#121212" stroke-width="2"></rect>
+                    <rect x="3.5" y="18.5" width="2" height="2" fill="#121212"></rect>
+                    <rect x="10" y="2" width="2" height="2" fill="#121212"></rect>
+                    <rect x="13" y="4" width="2" height="4" fill="#121212"></rect>
+                    <rect x="10" y="7" width="2" height="3" fill="#121212"></rect>
+                    <rect x="2" y="10" width="4" height="2" fill="#121212"></rect>
+                    <rect x="8" y="11" width="3" height="2" fill="#121212"></rect>
+                    <rect x="13" y="10" width="4" height="2" fill="#121212"></rect>
+                    <rect x="19" y="10" width="3" height="3" fill="#121212"></rect>
+                    <rect x="10" y="15" width="3" height="2" fill="#121212"></rect>
+                    <rect x="15" y="14" width="2" height="4" fill="#121212"></rect>
+                    <rect x="19" y="16" width="3" height="2" fill="#121212"></rect>
+                    <rect x="11" y="19" width="4" height="3" fill="#121212"></rect>
+                    <rect x="17" y="20" width="5" height="2" fill="#121212"></rect>
+                  </svg>
+                </div>
+                <div class="flex flex-col gap-md flex-1 w-full">
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Código Pix Copia e Cola</span>
+                    <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted bg-bg border border-border-subtle rounded-sm p-sm break-all">
+                      00020126580014br.gov.bcb.pix0136lumedrive-assinatura-estudio-4990
+                    </code>
+                  </div>
+                  <button type="button" id="copy-pix-btn" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-sm bg-surface text-ink border border-border-subtle hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary self-start">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Copiar código Pix</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 3: Boleto Bancário -->
+            <div role="tabpanel" id="panel-boleto" aria-labelledby="tab-boleto" hidden class="pay-panel flex flex-col gap-lg">
+              <div class="flex items-start gap-md p-lg rounded-md bg-elevated border border-border-subtle">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">receipt_long</span>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Boleto Bancário registrado</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">
+                    Compensação bancária em até 1 dia útil. O boleto será gerado no próximo passo e enviado também para <span class="text-ink">lucas@paschoal.studio</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 4: Outras Carteiras / Plataformas -->
+            <div role="tabpanel" id="panel-wallets" aria-labelledby="tab-wallets" hidden class="pay-panel flex flex-col gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Selecione sua carteira digital</span>
+              <div role="radiogroup" aria-label="Carteiras digitais" class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+                <button type="button" role="radio" aria-checked="true" class="wallet-option min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-primary text-ink flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">PayPal</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="wallet-option min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink hover:border-ink-muted flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Mercado Pago</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="wallet-option min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink hover:border-ink-muted flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">PagBank</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" class="wallet-option min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink-secondary hover:text-ink hover:border-ink-muted flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">PicPay</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rodapé do Bloco 04 -->
+          <div class="pt-md border-t border-border-subtle flex items-center gap-sm">
+            <span class="material-symbols-outlined text-label-lg text-ink-muted" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted">Processado via Stripe / Mercado Pago / Asaas — dados criptografados</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUNA DIREITA — RESUMO DO PEDIDO (STICKY CARD #14171C) -->
+      <aside aria-label="Resumo da assinatura" class="lg:sticky lg:top-2xl bg-surface border border-border-subtle rounded-lg p-lg sm:p-xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Resumo da assinatura</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted">BRL</span>
+        </div>
+
+        <!-- Detalhes do plano selecionado -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-baseline justify-between gap-md">
+            <span id="summary-plan-label" data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Plano Estúdio (Mensal)</span>
+            <span id="summary-plan-price" data-design-text-token="mono-md" class="font-mono text-mono-md text-ink tabular-nums">R$ 49,90</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-muted">Perfil</span>
+            <span class="inline-flex items-center gap-sm">
+              <span id="summary-profile-dot" class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>
+              <span id="summary-profile-label" data-design-text-token="label-md" class="font-label text-label-md text-ink-secondary">Fotógrafo</span>
+            </span>
+          </div>
+
+          <!-- Campo expansível de cupom -->
+          <div class="pt-xs">
+            <button type="button" id="toggle-coupon-btn" aria-expanded="false" aria-controls="coupon-box" class="inline-flex items-center gap-xs text-ink-secondary hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Possui cupom de desconto?</span>
+            </button>
+
+            <div id="coupon-box" hidden class="mt-sm flex items-center gap-sm">
+              <input id="coupon-input" type="text" placeholder="Digite o código" class="flex-1 min-h-[44px] px-md py-sm rounded-sm bg-elevated border border-border-subtle text-ink placeholder:text-ink-muted font-mono text-mono-sm uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary">
+              <button type="button" id="apply-coupon-btn" class="min-h-[44px] px-lg py-sm rounded-sm bg-elevated text-ink border border-border-subtle hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Aplicar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha divisória + Total hoje -->
+        <div class="pt-lg border-t border-border-subtle flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Total hoje</span>
+            <span id="summary-billing-note" data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Renovação mensal automática</span>
+          </div>
+          <span id="summary-total" data-design-text-token="headline-md" class="font-mono text-headline-md text-ink tabular-nums">R$ 49,90</span>
+        </div>
+
+        <!-- Botão Principal -->
+        <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../lumedrive-creator-dashboard-desktop/CreatorDashboardDesktop.html" class="w-full h-12 inline-flex items-center justify-center gap-sm px-xl rounded-sm bg-primary text-on-primary hover:bg-paper-light hover:text-ink-dark transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirmar assinatura e conectar Drive →</span>
+        </a>
+
+        <!-- Bloco de Garantias -->
+        <ul class="flex flex-col gap-md pt-sm border-t border-border-subtle">
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-label-lg text-ink-muted mt-0.5 shrink-0" aria-hidden="true">all_inclusive</span>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-secondary text-pretty">
+              <span class="text-ink">Permanência garantida:</span> galerias entregues seguem online mesmo se o plano pausar.
+            </p>
+          </li>
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-label-lg text-ink-muted mt-0.5 shrink-0" aria-hidden="true">cloud_done</span>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-secondary text-pretty">
+              <span class="text-ink">Sem cobrança dupla de espaço:</span> usa o seu próprio Google Drive.
+            </p>
+          </li>
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-label-lg text-ink-muted mt-0.5 shrink-0" aria-hidden="true">event_available</span>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-ink-secondary text-pretty">
+              <span class="text-ink">Cancele quando quiser:</span> sem fidelidade nem multas.
+            </p>
+          </li>
+        </ul>
+      </aside>
+
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var state = {
+        billing: 'monthly',
+        plan: 'estudio',
+        planName: 'Estúdio',
+        monthlyPrice: '49,90',
+        annualPrice: '499,00',
+        annualMonthly: '41,58',
+        profile: 'photo',
+        profileLabel: 'Fotógrafo'
+      };
+
+      var billingButtons = document.querySelectorAll('.billing-toggle');
+      var planCards = document.querySelectorAll('.plan-card');
+      var profilePills = document.querySelectorAll('.profile-pill');
+      var payTabs = document.querySelectorAll('.pay-tab');
+      var payPanels = document.querySelectorAll('.pay-panel');
+      var walletOptions = document.querySelectorAll('.wallet-option');
+
+      var summaryPlanLabel = document.getElementById('summary-plan-label');
+      var summaryPlanPrice = document.getElementById('summary-plan-price');
+      var summaryTotal = document.getElementById('summary-total');
+      var summaryNote = document.getElementById('summary-billing-note');
+      var summaryProfileDot = document.getElementById('summary-profile-dot');
+      var summaryProfileLabel = document.getElementById('summary-profile-label');
+      var installmentsSelect = document.getElementById('installments');
+
+      function updateSummary() {
+        var cycleLabel = state.billing === 'monthly' ? 'Mensal' : 'Anual';
+        var price = state.billing === 'monthly' ? state.monthlyPrice : state.annualPrice;
+        summaryPlanLabel.textContent = 'Plano ' + state.planName + ' (' + cycleLabel + ')';
+        summaryPlanPrice.textContent = 'R$ ' + price;
+        summaryTotal.textContent = 'R$ ' + price;
+        summaryNote.textContent = state.billing === 'monthly'
+          ? 'Renovação mensal automática'
+          : 'Cobrança anual (equivalente a R$ ' + state.annualMonthly + '/mês)';
+
+        if (state.billing === 'monthly') {
+          installmentsSelect.innerHTML = '<option value="1x" selected>1x de R$ ' + state.monthlyPrice + ' sem juros (Mensal)</option>';
+        } else {
+          installmentsSelect.innerHTML =
+            '<option value="1x" selected>1x de R$ ' + state.annualPrice + ' à vista (Anual)</option>' +
+            '<option value="12x">12x de R$ ' + state.annualMonthly + ' sem juros</option>';
+        }
+
+        planCards.forEach(function (card) {
+          var pEl = card.querySelector('.plan-price');
+          var perEl = card.querySelector('.plan-period');
+          if (state.billing === 'monthly') {
+            pEl.textContent = 'R$ ' + card.getAttribute('data-monthly');
+            perEl.textContent = '/mês';
+          } else {
+            pEl.textContent = 'R$ ' + card.getAttribute('data-annual');
+            perEl.textContent = '/ano';
+          }
+        });
+      }
+
+      billingButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.billing = btn.getAttribute('data-billing');
+          billingButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('bg-elevated', active);
+            b.classList.toggle('text-ink', active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-ink-muted', !active);
+          });
+          updateSummary();
+        });
+      });
+
+      planCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          state.plan = card.getAttribute('data-plan');
+          state.planName = card.getAttribute('data-plan-name');
+          state.monthlyPrice = card.getAttribute('data-monthly');
+          state.annualPrice = card.getAttribute('data-annual');
+          state.annualMonthly = card.getAttribute('data-annual-monthly');
+          planCards.forEach(function (c) {
+            var active = c === card;
+            c.setAttribute('aria-checked', active ? 'true' : 'false');
+            c.classList.toggle('border-primary', active);
+            c.classList.toggle('border-border-subtle', !active);
+          });
+          updateSummary();
+        });
+      });
+
+      profilePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.profile = pill.getAttribute('data-profile');
+          state.profileLabel = pill.getAttribute('data-profile-label');
+          summaryProfileLabel.textContent = state.profileLabel;
+          summaryProfileDot.className = 'w-2 h-2 rounded-full ' + (
+            state.profile === 'photo' ? 'bg-accent-photo' :
+            state.profile === 'video' ? 'bg-accent-video' : 'bg-accent-story'
+          );
+
+          profilePills.forEach(function (p) {
+            var active = p === pill;
+            var prof = p.getAttribute('data-profile');
+            var dot = p.querySelector('span:first-child');
+            p.setAttribute('aria-checked', active ? 'true' : 'false');
+            p.className = 'profile-pill inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ';
+            if (active) {
+              if (prof === 'photo') {
+                p.className += 'bg-accent-photo text-on-accent-photo';
+                dot.className = 'w-2 h-2 rounded-full bg-ink-dark';
+              } else if (prof === 'video') {
+                p.className += 'bg-accent-video text-on-accent-video';
+                dot.className = 'w-2 h-2 rounded-full bg-ink-dark';
+              } else {
+                p.className += 'bg-accent-story text-on-accent-story';
+                dot.className = 'w-2 h-2 rounded-full bg-on-accent-story';
+              }
+            } else {
+              p.className += 'bg-elevated text-ink border border-border-subtle hover:border-ink-muted';
+              dot.className = 'w-2 h-2 rounded-full ' + (
+                prof === 'photo' ? 'bg-accent-photo' :
+                prof === 'video' ? 'bg-accent-video' : 'bg-accent-story'
+              );
+            }
+          });
+        });
+      });
+
+      payTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-pay-tab');
+          payTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-elevated', active);
+            t.classList.toggle('text-ink', active);
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('bg-transparent', !active);
+            t.classList.toggle('text-ink-muted', !active);
+            t.classList.toggle('border-transparent', !active);
+          });
+          payPanels.forEach(function (panel) {
+            panel.hidden = panel.id !== 'panel-' + target;
+          });
+        });
+      });
+
+      walletOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          walletOptions.forEach(function (o) {
+            var active = o === opt;
+            o.setAttribute('aria-checked', active ? 'true' : 'false');
+            o.classList.toggle('border-primary', active);
+            o.classList.toggle('text-ink', active);
+            o.classList.toggle('border-border-subtle', !active);
+            o.classList.toggle('text-ink-secondary', !active);
+          });
+        });
+      });
+
+      var toggleCouponBtn = document.getElementById('toggle-coupon-btn');
+      var couponBox = document.getElementById('coupon-box');
+      toggleCouponBtn.addEventListener('click', function () {
+        var expanded = toggleCouponBtn.getAttribute('aria-expanded') === 'true';
+        toggleCouponBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        couponBox.hidden = expanded;
+      });
+
+      var copyPixBtn = document.getElementById('copy-pix-btn');
+      if (copyPixBtn) {
+        copyPixBtn.addEventListener('click', function () {
+          var span = copyPixBtn.querySelector('span:last-child');
+          if (span) {
+            span.textContent = 'Código copiado';
+            setTimeout(function () { span.textContent = 'Copiar código Pix'; }, 2000);
+          }
+        });
+      }
+
+      document.getElementById('checkout-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+    })();
+  </script>
+
+
+</body></html>

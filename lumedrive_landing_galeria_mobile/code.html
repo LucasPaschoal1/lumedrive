@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumeDrive — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#0E1013',
+        'on-bg': '#F4F5F7',
+        'surface': '#14171C',
+        'on-surface': '#F4F5F7',
+        'elevated': '#1C2028',
+        'on-elevated': '#F4F5F7',
+        'paper-light': '#F5F2EC',
+        'on-paper-light': '#121212',
+        'border-subtle': '#2A2E35',
+        'ink': '#F4F5F7',
+        'ink-dark': '#121212',
+        'ink-secondary': '#D0D5DD',
+        'ink-muted': '#A3ABB8',
+        'primary': '#E59E0D',
+        'on-primary': '#121212',
+        'accent-photo': '#E59E0D',
+        'on-accent-photo': '#121212',
+        'accent-video': '#D45B26',
+        'on-accent-video': '#121212',
+        'accent-story': '#0E7F91',
+        'on-accent-story': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.08px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.84px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'editorial-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'editorial-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'editorial-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:wght@300;800&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --ld-bg: #0E1013;
+      --ld-surface: #14171C;
+      --ld-elevated: #1C2028;
+      --ld-paper-light: #F5F2EC;
+      --ld-border: rgba(244, 245, 247, 0.14);
+      --ld-ink: #F4F5F7;
+      --ld-ink-dark: #121212;
+      --ld-ink-secondary: #D0D5DD;
+      --ld-ink-muted: #A3ABB8;
+      --ld-accent-photo: #E59E0D;
+      --ld-accent-video: #D45B26;
+      --ld-accent-story: #0E7F91;
+    }
+    .font-brand { font-family: 'Montserrat', sans-serif; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. HEADER FIXO MINIMALISTA (MOBILE) -->
+    <header class="sticky top-0 z-40 bg-bg border-b border-border-subtle">
+      <div class="px-lg h-14 flex items-center justify-between gap-md">
+        <a href="#" class="inline-flex items-center gap-sm" aria-label="LumeDrive início">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+          <span class="font-brand text-label-md tracking-wider text-ink">
+            <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+          </span>
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="/demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Testar modo demo</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION + PRÉVIA MOBILE -->
+      <section id="demo" class="px-lg pt-2xl pb-3xl border-b border-border-subtle flex flex-col gap-2xl">
+        <div class="flex flex-col gap-lg">
+          <span class="font-mono text-mono-sm text-accent-photo uppercase tracking-wider">Espelho direto do Google Drive</span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-ink text-balance">
+            Sua pasta do Drive, <span class="font-editorial text-editorial-lg-mobile italic font-normal text-paper-light">com cara de estúdio.</span>
+          </h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary text-pretty">
+            Transforme pastas do Google Drive em galerias limpas para seus clientes. Zero upload duplicado e sem pagar duas vezes por espaço.
+          </p>
+
+          <div class="flex flex-col gap-sm pt-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#perfis" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-xl py-md rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver galeria demo</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#planos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-xl py-md rounded-sm bg-surface text-ink border border-border-subtle transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Começar agora</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mockup de galeria mobile -->
+        <div class="bg-surface border border-border-subtle rounded-lg overflow-hidden">
+          <div class="p-lg border-b border-border-subtle bg-elevated flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-mono text-mono-sm text-ink-muted">DRIVE://SERRA-MANTIQUEIRA</span>
+              <span id="mobile-fav-count" class="font-mono text-mono-sm text-accent-photo tabular-nums">1 favorita</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-ink">
+              Clara &amp; Rafael <span class="font-editorial text-editorial-md italic font-normal text-ink-secondary">— Mantiqueira</span>
+            </h2>
+            <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="tablist" aria-label="Momentos da galeria">
+              <button role="tab" type="button" aria-selected="true" class="px-md py-xs rounded-sm bg-bg text-ink border border-border-subtle shrink-0 font-label text-label-sm">Cerimônia</button>
+              <button role="tab" type="button" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted shrink-0 font-label text-label-sm">Retratos</button>
+              <button role="tab" type="button" aria-selected="false" class="px-md py-xs rounded-sm text-ink-muted shrink-0 font-label text-label-sm">Detalhes</button>
+            </div>
+          </div>
+
+          <div class="p-lg grid grid-cols-2 gap-md">
+            <article class="bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+              <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                <img src="images/image_1.png" alt="Casal caminhando entre pinheiros" class="w-full h-full object-cover">
+                <button type="button" data-mobile-fav aria-pressed="true" aria-label="Desfavoritar IMG_4012.JPG" class="absolute top-xs right-xs w-8 h-8 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-accent-photo">
+                  <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="px-sm py-xs flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-ink-muted tabular-nums">4012.JPG</span>
+                <span class="material-symbols-outlined text-label-lg text-ink-secondary" aria-hidden="true">download</span>
+              </div>
+            </article>
+
+            <article class="bg-bg border border-border-subtle rounded-md overflow-hidden flex flex-col">
+              <div class="relative aspect-[3/2] bg-elevated overflow-hidden">
+                <img src="images/image_2.png" alt="Cadeiras da cerimônia sob luz natural" class="w-full h-full object-cover">
+                <button type="button" data-mobile-fav aria-pressed="false" aria-label="Favoritar IMG_4018.JPG" class="absolute top-xs right-xs w-8 h-8 rounded-sm bg-bg border border-border-subtle flex items-center justify-center text-ink-secondary">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="px-sm py-xs flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-ink-muted tabular-nums">4018.JPG</span>
+                <span class="material-symbols-outlined text-label-lg text-ink-secondary" aria-hidden="true">download</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SELETOR INTERATIVO DE PERFIS (MOBILE) -->
+      <section id="perfis" class="px-lg py-3xl border-b border-border-subtle flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Fluxos por perfil</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink text-balance">
+            Cada entrega pede um palco próprio.
+          </h2>
+        </div>
+
+        <div role="tablist" aria-label="Perfis de criador" class="grid grid-cols-3 gap-xs bg-surface p-xs rounded-md border border-border-subtle">
+          <button role="tab" type="button" data-m-profile="photo" aria-selected="true" class="py-sm px-xs rounded-sm bg-accent-photo text-on-accent-photo font-label text-label-sm text-center">Fotógrafo</button>
+          <button role="tab" type="button" data-m-profile="video" aria-selected="false" class="py-sm px-xs rounded-sm bg-transparent text-ink-secondary font-label text-label-sm text-center">Videomaker</button>
+          <button role="tab" type="button" data-m-profile="story" aria-selected="false" class="py-sm px-xs rounded-sm bg-transparent text-ink-secondary font-label text-label-sm text-center">Storyteller</button>
+        </div>
+
+        <!-- Painel Fotógrafo -->
+        <div id="m-panel-photo" class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+          <span class="font-mono text-mono-sm text-accent-photo uppercase">Fotógrafo · Âmbar</span>
+          <h3 class="font-headline text-title-lg text-ink text-balance">Grade por momentos e favoritas (♥)</h3>
+          <p class="font-body text-body-md text-ink-secondary">Subpastas do Drive viram abas. Download fácil por foto ou pacote .zip.</p>
+          <div class="grid grid-cols-2 gap-sm">
+            <img src="images/image_3.png" alt="Retrato editorial" class="aspect-[3/2] w-full object-cover rounded-md">
+            <img src="images/image_4.png" alt="Câmera médio formato" class="aspect-[3/2] w-full object-cover rounded-md">
+          </div>
+        </div>
+
+        <!-- Painel Videomaker -->
+        <div id="m-panel-video" hidden class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+          <span class="font-mono text-mono-sm text-accent-video uppercase">Videomaker · Terracota</span>
+          <h3 class="font-headline text-title-lg text-ink text-balance">Player limpo em tela escura</h3>
+          <p class="font-body text-body-md text-ink-secondary">Supera o link cinza do Drive com reprodução em palco cinema e download direto.</p>
+          <div class="relative aspect-video rounded-md overflow-hidden bg-elevated">
+            <img src="images/image_5.png" alt="Frame de cinema" class="w-full h-full object-cover">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-12 h-12 rounded-full bg-accent-video text-on-accent-video flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Storyteller -->
+        <div id="m-panel-story" hidden class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-md">
+          <span class="font-mono text-mono-sm text-ink-secondary uppercase inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>Storyteller · Petrol</span>
+          <h3 class="font-headline text-title-lg text-ink text-balance">Visualização vertical 9:16</h3>
+          <p class="font-body text-body-md text-ink-secondary">Fluidez nativa no celular do cliente e salvamento rápido para postar.</p>
+          <div class="grid grid-cols-2 gap-sm">
+            <img src="images/image_6.png" alt="Story vertical 1" class="aspect-[9/16] w-full object-cover rounded-md">
+            <img src="images/image_7.png" alt="Story vertical 2" class="aspect-[9/16] w-full object-cover rounded-md">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 3 PILARES DE PRODUTO -->
+      <section id="como-funciona" class="px-lg py-3xl border-b border-border-subtle flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Por que LumeDrive</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink text-balance">Feito para entregar trabalho pronto.</h2>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <article class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-photo" aria-hidden="true"></span>01 / SEM COBRANÇA DUPLA</span>
+            <h3 class="font-title text-title-lg text-ink">Espelho direto do Google Drive</h3>
+            <p class="font-body text-body-md text-ink-secondary">Zero upload duplicado e sem cobrança em dólar por GB.</p>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-video" aria-hidden="true"></span>02 / CONTINUIDADE</span>
+            <h3 class="font-title text-title-lg text-ink">Permanência garantida</h3>
+            <p class="font-body text-body-md text-ink-secondary">Galerias entregues continuam acessíveis aos clientes mesmo se a assinatura expirar.</p>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-ink-muted inline-flex items-center gap-sm"><span class="w-2 h-2 rounded-full bg-accent-story" aria-hidden="true"></span>03 / SEM RUÍDO</span>
+            <h3 class="font-title text-title-lg text-ink">Foco cirúrgico em entrega</h3>
+            <p class="font-body text-body-md text-ink-secondary">Sem menus gigantes de ERP, CRM, contratos ou loja de fotos.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. ESCADA DE PLANOS -->
+      <section id="planos" class="px-lg py-3xl border-b border-border-subtle flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase tracking-wider">Planos em Reais</span>
+          <h2 class="font-headline text-headline-lg-mobile text-ink text-balance">Preço fixo pelo estúdio.</h2>
+        </div>
+
+        <div class="flex flex-col gap-lg">
+          <article class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-lg text-ink">Essencial</h3>
+              <p class="font-mono text-headline-md text-ink tabular-nums">R$ 24,90<span class="text-mono-sm text-ink-muted">/mês</span></p>
+              <p class="font-body text-body-md text-ink-secondary pt-xs">Espelho base do Drive, favoritas (♥), download fácil e continuidade.</p>
+            </div>
+            <button type="button" class="w-full py-md rounded-sm bg-elevated text-ink border border-border-subtle font-label text-label-md">Assinar Essencial</button>
+          </article>
+
+          <article class="bg-elevated border border-accent-photo rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg text-ink">Estúdio</h3>
+                <span class="px-sm py-xs rounded-sm bg-accent-photo text-on-accent-photo font-mono text-mono-sm">Destaque</span>
+              </div>
+              <p class="font-mono text-headline-md text-ink tabular-nums">R$ 49,90<span class="text-mono-sm text-ink-muted">/mês</span></p>
+              <p class="font-body text-body-md text-ink-secondary pt-xs">Identidade da marca do criador e fluxos dedicados por perfil.</p>
+            </div>
+            <button type="button" class="w-full py-md rounded-sm bg-accent-photo text-on-accent-photo font-label text-label-md">Escolher Estúdio</button>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-lg text-ink">Audiovisual 360°</h3>
+              <p class="font-mono text-headline-md text-ink tabular-nums">R$ 99,90<span class="text-mono-sm text-ink-muted">/mês</span></p>
+              <p class="font-body text-body-md text-ink-secondary pt-xs">Maior volume e combinação multi-perfil (Foto + Vídeo + Story).</p>
+            </div>
+            <button type="button" class="w-full py-md rounded-sm bg-elevated text-ink border border-border-subtle font-label text-label-md">Assinar 360°</button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. FOOTER LIMPO -->
+    <footer class="px-lg py-2xl bg-bg flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <a href="#" class="inline-flex items-center gap-sm" aria-label="LumeDrive">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-photo shrink-0" aria-hidden="true"></span>
+          <span class="font-brand text-label-md tracking-wider text-ink">
+            <span class="font-extrabold">LUME</span><span class="font-light text-ink-secondary">DRIVE</span>
+          </span>
+        </a>
+        <p class="font-body text-body-md text-ink-muted">
+          Entregar o que você criou merece tanto cuidado quanto criar.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-lg">
+        <a href="#como-funciona" class="font-label text-label-sm text-ink-secondary">Como funciona</a>
+        <a href="#perfis" class="font-label text-label-sm text-ink-secondary">Perfis</a>
+        <a href="#planos" class="font-label text-label-sm text-ink-secondary">Planos</a>
+        <a href="/demo" class="font-label text-label-sm text-ink-secondary">Modo demo</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mFavs = document.querySelectorAll('[data-mobile-fav]');
+      const mCount = document.getElementById('mobile-fav-count');
+      mFavs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (next) {
+            btn.classList.remove('text-ink-secondary');
+            btn.classList.add('text-accent-photo');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            btn.classList.remove('text-accent-photo');
+            btn.classList.add('text-ink-secondary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+          const c = document.querySelectorAll('[data-mobile-fav][aria-pressed="true"]').length;
+          if (mCount) mCount.textContent = c === 1 ? '1 favorita' : c + ' favoritas';
+        });
+      });
+
+      const cfg = {
+        photo: { panel: 'm-panel-photo', cls: ['bg-accent-photo', 'text-on-accent-photo'] },
+        video: { panel: 'm-panel-video', cls: ['bg-accent-video', 'text-on-accent-video'] },
+        story: { panel: 'm-panel-story', cls: ['bg-accent-story', 'text-on-accent-story'] }
+      };
+      const mTabs = document.querySelectorAll('[data-m-profile]');
+      mTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-m-profile');
+          mTabs.forEach(function (t) {
+            const k = t.getAttribute('data-m-profile');
+            t.setAttribute('aria-selected', 'false');
+            cfg[k].cls.forEach(function (c) { t.classList.remove(c); });
+            t.classList.add('bg-transparent', 'text-ink-secondary');
+            document.getElementById(cfg[k].panel).setAttribute('hidden', '');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-transparent', 'text-ink-secondary');
+          cfg[key].cls.forEach(function (c) { tab.classList.add(c); });
+          document.getElementById(cfg[key].panel).removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
